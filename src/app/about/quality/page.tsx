@@ -74,7 +74,7 @@ export default function QualityPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-14 items-start">
               <div>
-                <div className="section-label">Excellence in Care</div>
+                <div className="section-label">Excellence in care</div>
                 <h2
                   className="text-3xl sm:text-4xl font-bold text-[#111827] leading-tight mb-6"
                   style={{ fontFamily: "'Merriweather', serif" }}
@@ -94,7 +94,7 @@ export default function QualityPage() {
                     className="text-[#374151] leading-[1.8]"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
-                    Patients' confidentiality is maintained at the highest level. Medical assistants are always with patients, aiming to increase the satisfaction level of patients and their relatives. We believe that trust is built through transparency, consistency, and genuine compassion.
+                    Patients’ confidentiality is maintained at the highest level. Medical assistants are always with patients, aiming to increase the satisfaction level of patients and their relatives. We believe that trust is built through transparency, consistency, and genuine compassion.
                   </p>
 
                   <p
@@ -134,7 +134,7 @@ export default function QualityPage() {
               </div>
 
               <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                   <Image
                     src="/images/eye examination 6.jpg"
                     alt="Quality eye examination at International Eye Hospital"
@@ -142,7 +142,7 @@ export default function QualityPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5 shadow-xl">
+                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5">
                   <div
                     className="text-3xl font-bold"
                     style={{ fontFamily: "'Merriweather', serif" }}
@@ -150,7 +150,7 @@ export default function QualityPage() {
                     1000+
                   </div>
                   <div
-                    className="text-xs text-white/70 uppercase tracking-widest mt-1"
+                    className="text-xs text-white/70 mt-1"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     Patients Treated
@@ -164,7 +164,7 @@ export default function QualityPage() {
         <section className="py-20 bg-[#f5f6fa]">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <div className="section-label mx-auto w-fit">Our Pledge</div>
+              <div className="section-label mx-auto w-fit">Our pledge</div>
               <h2
                 className="text-4xl font-bold text-[#111827] mt-2"
                 style={{ fontFamily: "'Merriweather', serif" }}
@@ -181,8 +181,8 @@ export default function QualityPage() {
                     key={c.title}
                     className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover-lift"
                   >
-                    <div className="w-12 h-12 bg-[#fdecea] rounded-xl flex items-center justify-center mb-4">
-                      <Icon size={22} className="text-[#e62d26]" />
+                    <div className="flex mb-4 flex-shrink-0 text-[#1a2a6c]/60">
+                      <Icon size={22} strokeWidth={1.5} />
                     </div>
                     <h3
                       className="font-bold text-[#111827] mb-2 text-sm"

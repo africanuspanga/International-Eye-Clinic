@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheck, Phone, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Phone } from "lucide-react";
 import type { HeroSlide } from "@/lib/cms/content";
 import HeroPosterCarousel from "./HeroPosterCarousel";
 
@@ -29,9 +29,9 @@ function Poster({ slide, priority }: { slide: HeroSlide; priority?: boolean }) {
       className="object-cover"
     />
   );
-  const cls = "relative block aspect-video overflow-hidden rounded-2xl bg-[#f5f6fa] shadow-lg shadow-black/10 ring-1 ring-black/5";
+  const cls = "relative block aspect-video overflow-hidden rounded-2xl bg-[#f5f6fa] shadow-black/10 ring-1 ring-black/5";
   return slide.href ? (
-    <Link href={slide.href} className={`${cls} transition-transform duration-300 hover:scale-[1.015]`}>
+    <Link href={slide.href} className={`${cls}`}>
       {img}
     </Link>
   ) : (
@@ -48,20 +48,15 @@ export default function Hero({ slides, copy, phone }: { slides: HeroSlide[]; cop
   const duration = `${Math.max(28, base.length * 9)}s`;
 
   return (
-    <section id="home" className="relative overflow-hidden bg-gradient-to-b from-[#fdf6f5] via-white to-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[#fdecea] blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#e8edf7] blur-3xl" />
+    <section id="home" className="relative overflow-hidden border-b border-gray-100 bg-white">
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-14 pt-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-20 lg:pt-14">
         {/* Copy */}
         <div className="min-w-0">
           {copy.badge && (
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#1a2a6c] shadow-sm ring-1 ring-black/5">
-              <ShieldCheck size={15} className="text-[#e62d26]" aria-hidden="true" />
-              {copy.badge}
-            </p>
+            <p className="text-sm font-semibold text-[#e62d26]" style={{ fontFamily: "'Poppins', sans-serif" }}>{copy.badge}</p>
           )}
-          <h1 className="mt-6 text-[2.35rem] font-bold leading-[1.15] text-[#111827] sm:text-5xl lg:text-[3.4rem]" style={{ fontFamily: "'Merriweather', serif" }}>
+          <h1 className="mt-4 text-[2.35rem] font-bold leading-[1.15] text-[#111827] sm:text-5xl lg:text-[3.4rem]" style={{ fontFamily: "'Merriweather', serif" }}>
             <Headline title={copy.title} highlight={copy.highlight} />
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4b5563] sm:text-lg">{copy.text}</p>
@@ -69,7 +64,7 @@ export default function Hero({ slides, copy, phone }: { slides: HeroSlide[]; cop
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/appointment"
-              className="inline-flex min-h-13 items-center gap-2 rounded-full bg-[#e62d26] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#e62d26]/25 transition-colors hover:bg-[#c4201a]"
+              className="inline-flex min-h-13 items-center gap-2 rounded-full bg-[#e62d26] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#c4201a]"
             >
               <CalendarCheck size={17} aria-hidden="true" /> Book Appointment
             </Link>

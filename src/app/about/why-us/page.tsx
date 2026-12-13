@@ -79,12 +79,12 @@ export default function WhyUsPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-14 items-start">
               <div>
-                <div className="section-label">Your Best Choice</div>
+                <div className="section-label">Your best choice</div>
                 <h2
                   className="text-3xl sm:text-4xl font-bold text-[#111827] leading-tight mb-6"
                   style={{ fontFamily: "'Merriweather', serif" }}
                 >
-                  Tanzania's Trusted Eye Care Destination
+                  Tanzania’s Trusted Eye Care Destination
                 </h2>
 
                 <div className="space-y-5">
@@ -129,7 +129,7 @@ export default function WhyUsPage() {
               </div>
 
               <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                   <Image
                     src="/images/eye examination 8.jpg"
                     alt="Advanced eye treatment at International Eye Hospital"
@@ -137,7 +137,7 @@ export default function WhyUsPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5 shadow-xl">
+                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5">
                   <div
                     className="text-3xl font-bold"
                     style={{ fontFamily: "'Merriweather', serif" }}
@@ -145,7 +145,7 @@ export default function WhyUsPage() {
                     20+
                   </div>
                   <div
-                    className="text-xs text-white/70 uppercase tracking-widest mt-1"
+                    className="text-xs text-white/70 mt-1"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     Insurance Partners
@@ -159,7 +159,7 @@ export default function WhyUsPage() {
         <section className="py-20 bg-[#f5f6fa]">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <div className="section-label mx-auto w-fit">What Sets Us Apart</div>
+              <div className="section-label mx-auto w-fit">What sets us apart</div>
               <h2
                 className="text-4xl font-bold text-[#111827] mt-2"
                 style={{ fontFamily: "'Merriweather', serif" }}
@@ -176,8 +176,8 @@ export default function WhyUsPage() {
                     key={r.title}
                     className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover-lift"
                   >
-                    <div className="w-12 h-12 bg-[#fdecea] rounded-xl flex items-center justify-center mb-4">
-                      <Icon size={22} className="text-[#e62d26]" />
+                    <div className="flex mb-4 flex-shrink-0 text-[#1a2a6c]/60">
+                      <Icon size={22} strokeWidth={1.5} />
                     </div>
                     <h3
                       className="font-bold text-[#111827] mb-2 text-sm"

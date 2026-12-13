@@ -69,7 +69,7 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-14 items-start">
               <div>
-                <div className="section-label">Our Story</div>
+                <div className="section-label">Our story</div>
                 <h2 className="text-3xl sm:text-4xl font-bold text-[#111827] leading-tight mb-5" style={{ fontFamily: "'Merriweather', serif" }}>
                   Delivering World-Class Eye Care Since 2014
                 </h2>
@@ -107,12 +107,12 @@ export default function AboutPage() {
               </div>
 
               <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                   <Image src="/images/eye examination 1.jpg" alt="International Eye Hospital" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                 </div>
-                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5 shadow-xl">
+                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5">
                   <div className="text-3xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>12+</div>
-                  <div className="text-xs text-white/70 uppercase tracking-widest mt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>Years of Excellence</div>
+                  <div className="text-xs text-white/70 mt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>Years of Excellence</div>
                 </div>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function AboutPage() {
         <section className="py-20 bg-[#f5f6fa]">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <div className="section-label mx-auto w-fit">Our Values</div>
+              <div className="section-label mx-auto w-fit">Our values</div>
               <h2 className="text-4xl font-bold text-[#111827] mt-2" style={{ fontFamily: "'Merriweather', serif" }}>
                 What We Stand For
               </h2>
@@ -133,8 +133,8 @@ export default function AboutPage() {
                 const Icon = v.icon;
                 return (
                   <div key={v.label} className="bg-white rounded-2xl p-6 text-center shadow-sm border border-gray-100 hover-lift">
-                    <div className="w-12 h-12 bg-[#fdecea] rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <Icon size={22} className="text-[#e62d26]" />
+                    <div className="flex justify-center mb-4 flex-shrink-0 text-[#1a2a6c]/60">
+                      <Icon size={22} strokeWidth={1.5} />
                     </div>
                     <h3 className="font-bold text-[#111827] mb-2 text-sm" style={{ fontFamily: "'Poppins', sans-serif" }}>{v.label}</h3>
                     <p className="text-[#6b7280] text-xs leading-relaxed" style={{ fontFamily: "'Poppins', sans-serif" }}>{v.desc}</p>
@@ -149,7 +149,7 @@ export default function AboutPage() {
         <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <div className="section-label mx-auto w-fit">Explore More</div>
+              <div className="section-label mx-auto w-fit">Explore more</div>
               <h2 className="text-4xl font-bold text-[#111827] mt-2" style={{ fontFamily: "'Merriweather', serif" }}>
                 Learn More About Us
               </h2>
@@ -157,7 +157,7 @@ export default function AboutPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {subPages.map((p) => (
                 <Link key={p.label} href={p.href}
-                  className="group bg-white border border-gray-100 hover:border-[#e62d26]/30 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all hover-lift">
+                  className="group bg-white border border-gray-100 hover:border-[#e62d26]/30 rounded-2xl p-6 shadow-sm transition-colors hover-lift">
                   <div className="w-2 h-2 rounded-full bg-[#1a2a6c] mb-4" />
                   <h3 className="font-bold text-[#111827] group-hover:text-[#e62d26] mb-2 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     {p.label}

@@ -58,13 +58,13 @@ export default async function NewsPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <div className="section-label w-fit">Latest Articles</div>
+                <div className="section-label w-fit">Latest articles</div>
                 <h2 className="text-4xl font-bold text-[#111827] mt-2" style={{ fontFamily: "'Merriweather', serif" }}>
                   Eye Health Blog
                 </h2>
               </div>
               <Link href="/news/blog"
-                className="inline-flex items-center gap-2 text-[#e62d26] font-semibold text-sm hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 text-[#e62d26] font-semibold text-sm hover:gap-3 transition-colors"
                 style={{ fontFamily: "'Poppins', sans-serif" }}>
                 View All Articles <ArrowRight size={14} />
               </Link>
@@ -72,9 +72,9 @@ export default async function NewsPage() {
             <div className="grid md:grid-cols-3 gap-7">
               {blogPosts.map((post) => (
                 <Link key={post.slug} href={`/news/blog/${post.slug}`}
-                  className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/8 hover:border-[#e62d26]/20 transition-all overflow-hidden hover-lift">
+                  className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:border-[#e62d26]/20 transition-colors overflow-hidden hover-lift">
                   <div className="relative h-48 overflow-hidden">
-                    <Image src={post.image} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="33vw" />
+                    <Image src={post.image} alt={post.title} fill className="object-cover" sizes="33vw" />
                     <div className="absolute top-3 left-3">
                       <span className="bg-[#1a2a6c] text-white text-xs font-semibold px-3 py-1 rounded-full" style={{ fontFamily: "'Poppins', sans-serif" }}>
                         {post.category}
@@ -88,7 +88,7 @@ export default async function NewsPage() {
                     <h3 className="font-bold text-[#111827] text-sm leading-snug mb-3 group-hover:text-[#e62d26] transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
                       {post.title}
                     </h3>
-                    <div className="flex items-center gap-1.5 text-[#e62d26] text-sm font-semibold group-hover:gap-2.5 transition-all" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                    <div className="flex items-center gap-1.5 text-[#e62d26] text-sm font-semibold group-hover:gap-2.5 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
                       Read Article <ArrowRight size={13} />
                     </div>
                   </div>
@@ -112,7 +112,7 @@ export default async function NewsPage() {
                 const Icon = c.icon;
                 return (
                   <Link key={c.label} href={c.href}
-                    className="group bg-white border border-gray-100 rounded-2xl p-7 hover:shadow-xl hover:shadow-black/8 hover:border-[#e62d26]/20 transition-all hover-lift">
+                    className="group bg-white border border-gray-100 rounded-2xl p-7 hover:border-[#e62d26]/20 transition-colors hover-lift">
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${c.color}`}>
                       <Icon size={22} />
                     </div>

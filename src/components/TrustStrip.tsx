@@ -46,13 +46,13 @@ export default function TrustStrip() {
             const Icon = stat.icon;
             return (
               <div key={stat.label} className="bg-[#e62d26] p-8 text-center">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
-                  <Icon size={22} className="text-white" />
+                <div className="flex justify-center mb-4 flex-shrink-0 text-white/80">
+                  <Icon size={22} strokeWidth={1.5} />
                 </div>
                 <div className="text-4xl font-bold text-white mb-1" style={{ fontFamily: "'Merriweather', serif" }}>
                   <Counter target={stat.number} suffix={stat.suffix} />
                 </div>
-                <p className="text-[#1a2a6c] text-xs font-semibold tracking-widest uppercase mb-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                <p className="text-white text-sm font-semibold mb-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
                   {stat.label}
                 </p>
                 <p className="text-white/50 text-xs" style={{ fontFamily: "'Poppins', sans-serif" }}>

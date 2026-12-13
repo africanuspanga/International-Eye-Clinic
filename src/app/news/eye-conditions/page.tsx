@@ -54,7 +54,7 @@ export default async function EyeConditionsPage() {
         <section className="py-20 bg-[#f5f6fa]">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-14">
-              <div className="section-label mx-auto w-fit">Knowledge Center</div>
+              <div className="section-label mx-auto w-fit">Knowledge center</div>
               <h2
                 className="text-3xl sm:text-4xl font-bold text-[#111827] mt-3"
                 style={{ fontFamily: "'Merriweather', serif" }}
@@ -74,17 +74,17 @@ export default async function EyeConditionsPage() {
                 <Link
                   key={condition.slug}
                   href={`/news/eye-conditions/${condition.slug}`}
-                  className="group relative bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/8 hover:border-[#e62d26]/20 transition-all hover-lift flex flex-col"
+                  className="group relative bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:border-[#e62d26]/20 transition-colors hover-lift flex flex-col"
                 >
                   {/* Top accent */}
-                  <div className="h-1 bg-[#e62d26] w-0 group-hover:w-full transition-all duration-500" />
+                  <div className="h-1 bg-[#e62d26] w-0 group-hover:w-full transition-colors duration-500" />
                   <div className="p-6 flex-1 flex flex-col">
                     <div className="flex items-start justify-between mb-4">
-                      <div className="w-11 h-11 rounded-xl bg-[#fdecea] flex items-center justify-center text-[#e62d26] group-hover:bg-[#e62d26] group-hover:text-white transition-colors">
-                        <Eye size={20} />
+                      <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                        <Eye size={20} strokeWidth={1.5} />
                       </div>
-                      <div className="w-8 h-8 rounded-full bg-[#f5f6fa] flex items-center justify-center text-[#e62d26] group-hover:bg-[#1a2a6c] group-hover:text-white transition-colors">
-                        <ArrowRight size={14} />
+                      <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                        <ArrowRight size={14} strokeWidth={1.5} />
                       </div>
                     </div>
                     <h3
@@ -120,7 +120,7 @@ export default async function EyeConditionsPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-14 items-center">
               <div>
-                <div className="section-label w-fit">Expert Diagnosis</div>
+                <div className="section-label w-fit">Expert diagnosis</div>
                 <h2
                   className="text-3xl sm:text-4xl font-bold text-[#111827] mt-3 mb-5"
                   style={{ fontFamily: "'Merriweather', serif" }}
@@ -162,14 +162,6 @@ export default async function EyeConditionsPage() {
                 <div className="absolute -top-4 -left-4 w-24 h-24 bg-[#fdecea] rounded-2xl -z-10" />
                 <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-[#e8edf7] rounded-2xl -z-10" />
                 <div className="bg-[#e62d26] rounded-2xl p-8 sm:p-10 text-white relative overflow-hidden">
-                  <div
-                    className="absolute inset-0 opacity-[0.05]"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle, white 1px, transparent 1px)",
-                      backgroundSize: "24px 24px",
-                    }}
-                  />
                   <div className="relative z-10">
                     <div className="text-5xl font-bold mb-2" style={{ fontFamily: "'Merriweather', serif" }}>
                       12+

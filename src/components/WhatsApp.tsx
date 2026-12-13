@@ -50,7 +50,7 @@ export default function WhatsApp() {
       {/* WhatsApp icon button */}
       <button
         onClick={() => setOpen(!open)}
-        className="relative w-16 h-16 rounded-full overflow-hidden shadow-2xl shadow-green-500/40 hover:scale-110 transition-transform animate-pulse-red"
+        className="relative w-16 h-16 rounded-full overflow-hidden shadow-md"
         aria-label="Chat on WhatsApp"
         style={{ animation: "pulseRed 2.5s ease-in-out infinite" }}
       >

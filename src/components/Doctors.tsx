@@ -12,7 +12,7 @@ export default async function Doctors() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="section-label">Our Specialists</div>
+            <div className="section-label">Our specialists</div>
             <h2 className="text-4xl sm:text-5xl font-bold text-[#111827] leading-tight" style={{ fontFamily: "'Merriweather', serif" }}>
               Meet Our Eye Care<br />
               <span className="text-[#e62d26]">Specialists</span>
@@ -34,7 +34,7 @@ export default async function Doctors() {
 
         <div className="text-center">
           <Link href="/doctors"
-            className="inline-flex items-center gap-2 border-2 border-[#e62d26] text-[#e62d26] hover:bg-[#e62d26] hover:text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-all"
+            className="inline-flex items-center gap-2 border-2 border-[#e62d26] text-[#e62d26] hover:bg-[#e62d26] hover:text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-colors"
             style={{ fontFamily: "'Poppins', sans-serif" }}>
             View All Doctors <ArrowRight size={15} />
           </Link>

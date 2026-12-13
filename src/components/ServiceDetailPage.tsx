@@ -49,7 +49,7 @@ export default function ServiceDetailPage({ service, allServices }: Props) {
                       sizes="(max-width: 1024px) 100vw, 66vw"
                       className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#e62d26]/60 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                   </div>
                 )}
 
@@ -66,14 +66,6 @@ export default function ServiceDetailPage({ service, allServices }: Props) {
 
                 {/* CTA Box */}
                 <div className="mt-10 bg-[#e62d26] rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden">
-                  <div
-                    className="absolute inset-0 opacity-[0.05]"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle, white 1px, transparent 1px)",
-                      backgroundSize: "24px 24px",
-                    }}
-                  />
                   <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                       <h3

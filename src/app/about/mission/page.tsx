@@ -69,7 +69,7 @@ export default function MissionPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-14 items-start">
               <div>
-                <div className="section-label">Our Purpose</div>
+                <div className="section-label">Our purpose</div>
                 <h2
                   className="text-3xl sm:text-4xl font-bold text-[#111827] leading-tight mb-6"
                   style={{ fontFamily: "'Merriweather', serif" }}
@@ -82,7 +82,7 @@ export default function MissionPage() {
                     className="text-[#374151] leading-[1.8]"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
-                    Our focus is to provide comprehensive, high-quality eye health services. To achieve our mission, we strive every single day to uphold the standards that have made us one of Tanzania's most trusted eye hospitals.
+                    Our focus is to provide comprehensive, high-quality eye health services. To achieve our mission, we strive every single day to uphold the standards that have made us one of Tanzania’s most trusted eye hospitals.
                   </p>
 
                   <p
@@ -127,7 +127,7 @@ export default function MissionPage() {
               </div>
 
               <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                   <Image
                     src="/images/eye examination 1.jpg"
                     alt="Eye examination at International Eye Hospital"
@@ -135,7 +135,7 @@ export default function MissionPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-5 -right-5 bg-[#1a2a6c] text-white rounded-2xl p-5 shadow-xl">
+                <div className="absolute -bottom-5 -right-5 bg-[#1a2a6c] text-white rounded-2xl p-5">
                   <div
                     className="text-3xl font-bold"
                     style={{ fontFamily: "'Merriweather', serif" }}
@@ -143,7 +143,7 @@ export default function MissionPage() {
                     12+
                   </div>
                   <div
-                    className="text-xs text-white/80 uppercase tracking-widest mt-1"
+                    className="text-xs text-white/80 mt-1"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     Years of Service
@@ -157,7 +157,7 @@ export default function MissionPage() {
         <section className="py-20 bg-[#f5f6fa]">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <div className="section-label mx-auto w-fit">What We Stand For</div>
+              <div className="section-label mx-auto w-fit">What we stand for</div>
               <h2
                 className="text-4xl font-bold text-[#111827] mt-2"
                 style={{ fontFamily: "'Merriweather', serif" }}
@@ -174,8 +174,8 @@ export default function MissionPage() {
                     key={p.title}
                     className="bg-white rounded-2xl p-6 text-center shadow-sm border border-gray-100 hover-lift"
                   >
-                    <div className="w-12 h-12 bg-[#fdecea] rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <Icon size={22} className="text-[#e62d26]" />
+                    <div className="flex justify-center mb-4 flex-shrink-0 text-[#1a2a6c]/60">
+                      <Icon size={22} strokeWidth={1.5} />
                     </div>
                     <h3
                       className="font-bold text-[#111827] mb-2 text-sm"

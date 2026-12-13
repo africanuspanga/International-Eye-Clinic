@@ -51,11 +51,11 @@ export default async function ServicesPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
               {servicesList.map((s) => (
                 <Link key={s.href} href={s.href}
-                  className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/10 hover:border-[#e62d26]/20 transition-all hover-lift">
+                  className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:border-[#e62d26]/20 transition-colors hover-lift">
                   <div className="relative h-52 overflow-hidden">
-                    {s.image && <Image src={s.image} alt={s.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#e62d26]/70 to-transparent" />
-                    <span className="absolute top-3 left-3 bg-[#1a2a6c] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                    {s.image && <Image src={s.image} alt={s.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    <span className="absolute top-3 left-3 bg-[#1a2a6c] text-white text-[10px] font-bold px-2.5 py-1 rounded-full" style={{ fontFamily: "'Poppins', sans-serif" }}>
                       {s.category}
                     </span>
                   </div>

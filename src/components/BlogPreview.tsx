@@ -12,7 +12,7 @@ export default async function BlogPreview() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="section-label">Eye Health Blog</div>
+            <div className="section-label">Eye health blog</div>
             <h2
               className="text-4xl sm:text-5xl font-bold text-[#111827] leading-tight mt-3"
               style={{ fontFamily: "'Merriweather', serif" }}
@@ -23,7 +23,7 @@ export default async function BlogPreview() {
           </div>
           <Link
             href="/news/blog"
-            className="inline-flex items-center gap-2 border-2 border-[#e62d26] text-[#e62d26] hover:bg-[#e62d26] hover:text-white font-semibold px-7 py-3 rounded-full text-sm transition-all self-start lg:self-auto flex-shrink-0"
+            className="inline-flex items-center gap-2 border-2 border-[#e62d26] text-[#e62d26] hover:bg-[#e62d26] hover:text-white font-semibold px-7 py-3 rounded-full text-sm transition-colors self-start lg:self-auto flex-shrink-0"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             View All Articles <ArrowRight size={14} />
@@ -36,7 +36,7 @@ export default async function BlogPreview() {
             <Link
               key={post.slug}
               href={`/news/blog/${post.slug}`}
-              className="group bg-white rounded-2xl border border-gray-100 shadow-sm shadow-black/5 hover:shadow-xl hover:shadow-black/10 hover:border-[#e62d26]/20 transition-all duration-300 overflow-hidden hover-lift"
+              className="group bg-white rounded-2xl border border-gray-100 shadow-sm shadow-black/5 hover:border-[#e62d26]/20 transition-colors duration-300 overflow-hidden hover-lift"
             >
               {/* Image */}
               <div className="relative h-52 overflow-hidden">
@@ -44,7 +44,7 @@ export default async function BlogPreview() {
                   src={post.image}
                   alt={post.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
@@ -85,7 +85,7 @@ export default async function BlogPreview() {
                 </p>
 
                 <div
-                  className="flex items-center gap-1.5 text-[#e62d26] text-sm font-semibold group-hover:gap-2.5 transition-all"
+                  className="flex items-center gap-1.5 text-[#e62d26] text-sm font-semibold group-hover:gap-2.5 transition-colors"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   Read Article <ArrowRight size={14} />

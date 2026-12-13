@@ -202,14 +202,14 @@ export default async function BlogPostPage({
                   <Link
                     key={p.slug}
                     href={`/news/blog/${p.slug}`}
-                    className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:shadow-black/8 transition-all"
+                    className="group bg-white rounded-2xl overflow-hidden border border-gray-100 transition-colors"
                   >
                     <div className="relative h-40 overflow-hidden">
                       <Image
                         src={p.image}
                         alt={p.title}
                         fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover"
                       />
                     </div>
                     <div className="p-4">

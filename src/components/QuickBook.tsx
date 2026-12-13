@@ -11,8 +11,8 @@ export default function QuickBook() {
             href="/appointment"
             className="flex items-center gap-4 px-6 py-6 hover:bg-[#fdecea] transition-colors group"
           >
-            <div className="w-11 h-11 bg-[#e62d26] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#c4201a] transition-colors">
-              <Calendar size={20} className="text-white" />
+            <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+              <Calendar size={20} strokeWidth={1.5} />
             </div>
             <div>
               <p className="font-semibold text-[#111827] text-sm" style={{ fontFamily: "'Poppins', sans-serif" }}>Book Online</p>
@@ -25,8 +25,8 @@ export default function QuickBook() {
             href="tel:+255725829595"
             className="flex items-center gap-4 px-6 py-6 hover:bg-[#fdecea] transition-colors group"
           >
-            <div className="w-11 h-11 bg-[#1a2a6c] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#243688] transition-colors">
-              <Phone size={20} className="text-white" />
+            <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+              <Phone size={20} strokeWidth={1.5} />
             </div>
             <div>
               <p className="font-semibold text-[#111827] text-sm" style={{ fontFamily: "'Poppins', sans-serif" }}>Call Us Now</p>
@@ -41,8 +41,8 @@ export default function QuickBook() {
             rel="noopener noreferrer"
             className="flex items-center gap-4 px-6 py-6 hover:bg-[#fdecea] transition-colors group"
           >
-            <div className="w-11 h-11 bg-[#25D366] rounded-xl flex items-center justify-center flex-shrink-0">
-              <MessageCircle size={20} className="text-white" />
+            <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+              <MessageCircle size={20} strokeWidth={1.5} />
             </div>
             <div>
               <p className="font-semibold text-[#111827] text-sm" style={{ fontFamily: "'Poppins', sans-serif" }}>WhatsApp Us</p>
@@ -52,8 +52,8 @@ export default function QuickBook() {
 
           {/* Hours */}
           <div className="flex items-center gap-4 px-6 py-6">
-            <div className="w-11 h-11 bg-[#eaecf4] rounded-xl flex items-center justify-center flex-shrink-0">
-              <Clock size={20} className="text-[#e62d26]" />
+            <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+              <Clock size={20} strokeWidth={1.5} />
             </div>
             <div>
               <p className="font-semibold text-[#111827] text-sm" style={{ fontFamily: "'Poppins', sans-serif" }}>Working Hours</p>

@@ -68,19 +68,13 @@ h4, h5, h6, button, a, label, input, select, textarea, p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--red);
   font-family: 'Poppins', sans-serif;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .section-label-red {
-  background: var(--red-soft);
   color: var(--red);
 }
 
@@ -97,11 +91,10 @@ h4, h5, h6, button, a, label, input, select, textarea, p {
 
 /* Hover lift */
 .hover-lift {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(230, 45, 38, 0.14);
+  border-color: rgba(26, 42, 108, 0.2);
 }
 
 /* Nav dropdown */
@@ -124,7 +117,7 @@ h4, h5, h6, button, a, label, input, select, textarea, p {
   50% { box-shadow: 0 0 0 10px rgba(26, 42, 108, 0); }
 }
 .animate-pulse-red {
-  animation: pulseRed 2.5s ease-in-out infinite;
+  /* intentionally static: no looping attention pulse */
 }
 
 /* Count up */

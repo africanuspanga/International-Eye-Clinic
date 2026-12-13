@@ -86,14 +86,14 @@ export default function DoctorDetailPage({ doctor, allDoctors }: Props) {
                     return (
                       <div
                         key={card.label}
-                        className="bg-white rounded-xl border border-gray-100 p-5 hover:border-[#e62d26]/20 hover:shadow-sm transition-all"
+                        className="bg-white rounded-xl border border-gray-100 p-5 hover:border-[#e62d26]/20 hover:shadow-sm transition-colors"
                       >
                         <div className="flex items-center gap-3 mb-2">
-                          <div className="w-9 h-9 rounded-lg bg-[#fdecea] flex items-center justify-center text-[#e62d26]">
-                            <Icon size={16} />
+                          <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                            <Icon size={16} strokeWidth={1.5} />
                           </div>
                           <span
-                            className="text-xs font-semibold text-[#9ca3af] uppercase tracking-wider"
+                            className="text-xs font-semibold text-[#9ca3af]"
                             style={{ fontFamily: "'Poppins', sans-serif" }}
                           >
                             {card.label}
@@ -113,8 +113,8 @@ export default function DoctorDetailPage({ doctor, allDoctors }: Props) {
                 {/* Associations */}
                 <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 mb-10">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-xl bg-[#fdecea] flex items-center justify-center text-[#e62d26]">
-                      <Users size={18} />
+                    <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                      <Users size={18} strokeWidth={1.5} />
                     </div>
                     <h3
                       className="text-lg font-bold text-[#111827]"
@@ -140,17 +140,9 @@ export default function DoctorDetailPage({ doctor, allDoctors }: Props) {
                 {/* Additional Info */}
                 {doctor.additionalInfo && (
                   <div className="bg-[#e62d26] rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden">
-                    <div
-                      className="absolute inset-0 opacity-[0.05]"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(circle, white 1px, transparent 1px)",
-                        backgroundSize: "24px 24px",
-                      }}
-                    />
                     <div className="relative z-10 flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
-                        <Calendar size={18} />
+                      <div className="flex flex-shrink-0 text-white/80">
+                        <Calendar size={18} strokeWidth={1.5} />
                       </div>
                       <div>
                         <h3

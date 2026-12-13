@@ -123,7 +123,7 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
                         <button
                           key={section.id}
                           onClick={() => scrollTo(section.id)}
-                          className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-all ${
+                          className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium transition-colors ${
                             isActive
                               ? "bg-[#e62d26] text-white shadow-md"
                               : "text-[#374151] hover:bg-white hover:shadow-sm"
@@ -188,8 +188,8 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
               {/* Overview */}
               <div id="overview" className="scroll-mt-28 mb-14">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#fdecea] flex items-center justify-center text-[#e62d26]">
-                    <FileText size={18} />
+                  <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                    <FileText size={18} strokeWidth={1.5} />
                   </div>
                   <h2
                     className="text-2xl sm:text-3xl font-bold text-[#111827]"
@@ -211,8 +211,8 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
               {/* Symptoms */}
               <div id="symptoms" className="scroll-mt-28 mb-14">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#e8edf7] flex items-center justify-center text-[#1a2a6c]">
-                    <Stethoscope size={18} />
+                  <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                    <Stethoscope size={18} strokeWidth={1.5} />
                   </div>
                   <h2
                     className="text-2xl sm:text-3xl font-bold text-[#111827]"
@@ -240,8 +240,8 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
               {/* Causes */}
               <div id="causes" className="scroll-mt-28 mb-14">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
-                    <ShieldAlert size={18} />
+                  <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                    <ShieldAlert size={18} strokeWidth={1.5} />
                   </div>
                   <h2
                     className="text-2xl sm:text-3xl font-bold text-[#111827]"
@@ -269,8 +269,8 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
               {/* Treatments */}
               <div id="treatments" className="scroll-mt-28 mb-14">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
-                    <Pill size={18} />
+                  <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                    <Pill size={18} strokeWidth={1.5} />
                   </div>
                   <h2
                     className="text-2xl sm:text-3xl font-bold text-[#111827]"
@@ -300,8 +300,8 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
               {/* When to See a Doctor */}
               <div id="when-to-see-doctor" className="scroll-mt-28 mb-14">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#e62d26]/10 flex items-center justify-center text-[#e62d26]">
-                    <Activity size={18} />
+                  <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                    <Activity size={18} strokeWidth={1.5} />
                   </div>
                   <h2
                     className="text-2xl sm:text-3xl font-bold text-[#111827]"
@@ -311,14 +311,6 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
                   </h2>
                 </div>
                 <div className="bg-[#e62d26] rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden">
-                  <div
-                    className="absolute inset-0 opacity-[0.05]"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle, white 1px, transparent 1px)",
-                      backgroundSize: "24px 24px",
-                    }}
-                  />
                   <div className="relative z-10">
                     <p
                       className="text-white/90 leading-[1.8] text-[15px]"
@@ -346,7 +338,7 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
                       <Link
                         key={c.slug}
                         href={`/news/eye-conditions/${c.slug}`}
-                        className="group bg-white border border-gray-100 rounded-xl p-5 hover:border-[#e62d26]/20 hover:shadow-md transition-all"
+                        className="group bg-white border border-gray-100 rounded-xl p-5 hover:border-[#e62d26]/20 transition-colors"
                       >
                         <div className="flex items-center justify-between mb-2">
                           <span
@@ -357,7 +349,7 @@ export default function ConditionDetailClient({ condition, allConditions }: Prop
                           </span>
                           <ArrowRight
                             size={14}
-                            className="text-[#9ca3af] group-hover:text-[#e62d26] group-hover:translate-x-1 transition-all"
+                            className="text-[#9ca3af] group-hover:text-[#e62d26] group-hover:translate-x-1 transition-colors"
                           />
                         </div>
                         <p

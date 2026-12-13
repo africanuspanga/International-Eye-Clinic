@@ -8,7 +8,7 @@ export default function AppointmentSection() {
         <div className="grid lg:grid-cols-2 gap-14 items-start">
           {/* Left info panel */}
           <div className="lg:pt-4">
-            <div className="section-label">Online Appointment</div>
+            <div className="section-label">Online appointment</div>
             <h2 className="text-4xl sm:text-5xl font-bold text-[#111827] leading-tight mb-5" style={{ fontFamily: "'Merriweather', serif" }}>
               Book Your Eye<br />
               <span className="text-[#e62d26]">Examination</span> Today
@@ -20,9 +20,9 @@ export default function AppointmentSection() {
             {/* Contact Cards */}
             <div className="space-y-3 mb-8">
               <a href="tel:+255725829595"
-                className="flex items-center gap-4 bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-gray-100 hover:border-[#e62d26]/20 transition-all group">
-                <div className="w-11 h-11 bg-[#e62d26] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Phone size={18} className="text-white" />
+                className="flex items-center gap-4 bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:border-[#e62d26]/20 transition-colors group">
+                <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                  <Phone size={18} strokeWidth={1.5} />
                 </div>
                 <div>
                   <p className="text-xs text-[#6b7280] mb-0.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Call us directly</p>
@@ -30,9 +30,9 @@ export default function AppointmentSection() {
                 </div>
               </a>
               <a href="mailto:info@eye.co.tz"
-                className="flex items-center gap-4 bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-gray-100 hover:border-[#e62d26]/20 transition-all group">
-                <div className="w-11 h-11 bg-[#e62d26] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Mail size={18} className="text-white" />
+                className="flex items-center gap-4 bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:border-[#e62d26]/20 transition-colors group">
+                <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                  <Mail size={18} strokeWidth={1.5} />
                 </div>
                 <div>
                   <p className="text-xs text-[#6b7280] mb-0.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Email us</p>
@@ -40,8 +40,8 @@ export default function AppointmentSection() {
                 </div>
               </a>
               <div className="flex items-start gap-4 bg-white rounded-xl p-4 shadow-sm border border-gray-100">
-                <div className="w-11 h-11 bg-[#eaecf4] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <MapPin size={18} className="text-[#e62d26]" />
+                <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                  <MapPin size={18} strokeWidth={1.5} />
                 </div>
                 <div>
                   <p className="text-xs text-[#6b7280] mb-0.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Visit us</p>

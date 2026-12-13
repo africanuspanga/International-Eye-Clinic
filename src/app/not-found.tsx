@@ -16,8 +16,6 @@ export default function NotFound() {
     <div className="min-h-screen bg-[#e62d26] flex flex-col items-center justify-center px-6 text-center relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-white/[0.03] blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-[#1a2a6c]/10 blur-3xl" />
       </div>
 
       {/* Logo */}
@@ -65,7 +63,7 @@ export default function NotFound() {
       <div className="flex flex-col sm:flex-row gap-4 mb-12">
         <Link
           href="/"
-          className="flex items-center justify-center gap-2 bg-[#1a2a6c] hover:bg-[#243688] text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-all hover:shadow-lg hover:shadow-blue-500/30"
+          className="flex items-center justify-center gap-2 bg-[#1a2a6c] hover:bg-[#243688] text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-colors hover:shadow-blue-500/30"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
           <Home size={16} />
@@ -84,7 +82,7 @@ export default function NotFound() {
       {/* Quick links */}
       <div className="border-t border-white/10 pt-8 w-full max-w-md">
         <p
-          className="text-white/40 text-xs uppercase tracking-widest mb-5"
+          className="text-white/40 text-xs mb-5"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
           Quick Links

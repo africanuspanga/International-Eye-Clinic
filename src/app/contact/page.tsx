@@ -83,8 +83,8 @@ export default function ContactPage() {
                   const Icon = c.icon;
                   return (
                     <div key={c.title} className="flex gap-4">
-                      <div className="w-11 h-11 bg-[#e62d26] rounded-xl flex items-center justify-center flex-shrink-0">
-                        <Icon size={18} className="text-white" />
+                      <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                        <Icon size={18} strokeWidth={1.5} />
                       </div>
                       <div>
                         <p className="font-semibold text-[#111827] text-sm mb-1" style={{ fontFamily: "'Poppins', sans-serif" }}>{c.title}</p>
@@ -102,8 +102,8 @@ export default function ContactPage() {
 
                 {/* Hours */}
                 <div className="flex gap-4 mt-2">
-                  <div className="w-11 h-11 bg-[#e62d26] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Clock size={18} className="text-white" />
+                  <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                    <Clock size={18} strokeWidth={1.5} />
                   </div>
                   <div>
                     <p className="font-semibold text-[#111827] text-sm mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>Working Hours</p>

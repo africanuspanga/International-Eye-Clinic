@@ -56,14 +56,14 @@ export default async function BlogListPage() {
                 <Link
                   key={post.slug}
                   href={`/news/blog/${post.slug}`}
-                  className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/8 hover:border-[#e62d26]/20 transition-all overflow-hidden hover-lift"
+                  className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:border-[#e62d26]/20 transition-colors overflow-hidden hover-lift"
                 >
                   <div className="relative h-52 overflow-hidden">
                     <Image
                       src={post.image}
                       alt={post.title}
                       fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover"
                     />
                     <div className="absolute top-3 left-3">
                       <span
@@ -99,7 +99,7 @@ export default async function BlogListPage() {
                       {post.excerpt}
                     </p>
                     <div
-                      className="mt-4 flex items-center gap-1.5 text-[#e62d26] text-sm font-semibold group-hover:gap-2.5 transition-all"
+                      className="mt-4 flex items-center gap-1.5 text-[#e62d26] text-sm font-semibold group-hover:gap-2.5 transition-colors"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
                     >
                       Read Article <ArrowRight size={14} />

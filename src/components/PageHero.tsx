@@ -21,13 +21,6 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative bg-[#e62d26] py-20 overflow-hidden">
-      {/* Pattern */}
-      <div className="absolute inset-0 opacity-[0.05]" style={{
-        backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
-        backgroundSize: "28px 28px",
-      }} />
-      {/* Red accent line */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#1a2a6c]" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Breadcrumbs */}
@@ -43,7 +36,7 @@ export default function PageHero({
           </nav>
         )}
 
-        <div className="section-label" style={{ background: "rgba(255,255,255,0.12)", color: "white" }}>
+        <div className="section-label" style={{ color: "rgba(255,255,255,0.85)" }}>
           {label}
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mt-3 mb-4 max-w-3xl" style={{ fontFamily: "'Merriweather', serif" }}>

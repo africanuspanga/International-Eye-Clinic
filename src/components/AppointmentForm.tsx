@@ -84,8 +84,8 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
       if (!res.ok) {
         throw new Error(data.error || "Failed to send appointment request");
       }
-    } catch (err: any) {
-      setSendError(err.message || "Something went wrong. Please try again.");
+    } catch (err) {
+      setSendError((err instanceof Error && err.message) || "Something went wrong. Please try again.");
       setSending(false);
       return;
     }
@@ -107,7 +107,7 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
   const minDateStr = minDate.toISOString().split("T")[0];
 
   const inputClass = (field: string) =>
-    `w-full border rounded-lg px-4 py-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-all ${
+    `w-full border rounded-lg px-4 py-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-colors ${
       errors[field] ? "border-blue-400 bg-blue-50" : "border-gray-200 bg-white focus:border-[#e62d26]"
     }`;
 
@@ -125,11 +125,11 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
 
       {submitted ? (
         <div className="px-7 py-14 flex flex-col items-center text-center">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-5">
-            <CheckCircle2 size={32} className="text-green-600" />
+          <div className="flex mb-5 flex-shrink-0 text-[#1a2a6c]/60">
+            <CheckCircle2 size={24} strokeWidth={1.5} />
           </div>
           <h4 className="font-bold text-xl text-[#111827] mb-2" style={{ fontFamily: "'Merriweather', serif" }}>
-            Request Received!
+            Request received
           </h4>
           <p className="text-[#6b7280] text-sm leading-relaxed mb-2">
             Your appointment request has been received. Our team will contact you shortly to confirm.
@@ -144,7 +144,7 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
           <div className="flex items-center gap-2 mb-7">
             {([1, 2, 3, 4] as Step[]).map((s, i) => (
               <div key={s} className="flex items-center gap-2 flex-1">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 flex-shrink-0 transition-all ${
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 flex-shrink-0 transition-colors ${
                   step > s
                     ? "bg-green-500 border-green-500 text-white"
                     : step === s
@@ -164,12 +164,12 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
               <div className="space-y-4">
                 <p className="font-semibold text-[#111827] mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>Select a Doctor</p>
                 {doctorOptions.map((d) => (
-                  <label key={d} className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
+                  <label key={d} className={`flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
                     form.doctor === d ? "border-[#e62d26] bg-[#fdecea]" : "border-gray-200 hover:border-gray-300"
                   }`}>
                     <input type="radio" name="doctor" value={d} checked={form.doctor === d} onChange={(e) => set("doctor", e.target.value)} className="accent-[#e62d26]" />
-                    <div className="w-7 h-7 bg-[#fdecea] rounded-full flex items-center justify-center flex-shrink-0">
-                      <User size={13} className="text-[#e62d26]" />
+                    <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                      <User size={13} strokeWidth={1.5} />
                     </div>
                     <span className="text-sm text-[#111827] font-medium" style={{ fontFamily: "'Poppins', sans-serif" }}>{d}</span>
                   </label>
@@ -208,7 +208,7 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
               <div className="space-y-5">
                 <p className="font-semibold text-[#111827] mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>Select Date & Time</p>
                 <div>
-                  <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-2 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Date</label>
+                  <label className="text-xs font-semibold text-[#6b7280] mb-2 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Date</label>
                   <input type="date" value={form.date} min={minDateStr}
                     onChange={(e) => {
                       if (isSunday(e.target.value)) {
@@ -226,11 +226,11 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
                   )}
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-2 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Time Slot</label>
+                  <label className="text-xs font-semibold text-[#6b7280] mb-2 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Time Slot</label>
                   <div className="grid grid-cols-5 gap-2">
                     {timeSlots.map((t) => (
                       <button key={t} type="button" onClick={() => set("time", t)}
-                        className={`py-2.5 rounded-lg text-xs font-semibold border transition-all ${
+                        className={`py-2.5 rounded-lg text-xs font-semibold border transition-colors ${
                           form.time === t ? "bg-[#e62d26] text-white border-[#e62d26]" : "bg-white border-gray-200 text-[#374151] hover:border-[#e62d26] hover:text-[#e62d26]"
                         }`} style={{ fontFamily: "'Poppins', sans-serif" }}>
                         {t}
@@ -257,19 +257,19 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
                 {/* Required fields */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>First Name *</label>
+                    <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>First Name *</label>
                     <input type="text" placeholder="First name" value={form.firstName} onChange={(e) => set("firstName", e.target.value)} className={inputClass("firstName")} style={{ fontFamily: "'Poppins', sans-serif" }} />
                     {errors.firstName && <p className="text-blue-500 text-[10px] mt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>{errors.firstName}</p>}
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Last Name *</label>
+                    <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Last Name *</label>
                     <input type="text" placeholder="Last name" value={form.lastName} onChange={(e) => set("lastName", e.target.value)} className={inputClass("lastName")} style={{ fontFamily: "'Poppins', sans-serif" }} />
                     {errors.lastName && <p className="text-blue-500 text-[10px] mt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>{errors.lastName}</p>}
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     <span className="flex items-center gap-1.5"><Phone size={11} /> Phone Number *</span>
                   </label>
                   <input type="tel" placeholder="+255 7XX XXX XXX" value={form.phone} onChange={(e) => set("phone", e.target.value)} className={inputClass("phone")} style={{ fontFamily: "'Poppins', sans-serif" }} />
@@ -277,7 +277,7 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     <span className="flex items-center gap-1.5"><Mail size={11} /> Email *</span>
                   </label>
                   <input type="email" placeholder="your@email.com" value={form.email} onChange={(e) => set("email", e.target.value)} className={inputClass("email")} style={{ fontFamily: "'Poppins', sans-serif" }} />
@@ -287,11 +287,11 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
                 {/* Optional fields */}
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Age</label>
+                    <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Age</label>
                     <input type="number" placeholder="Age" value={form.age} onChange={(e) => set("age", e.target.value)} className={inputClass("age")} style={{ fontFamily: "'Poppins', sans-serif" }} />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Gender</label>
+                    <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Gender</label>
                     <select value={form.gender} onChange={(e) => set("gender", e.target.value)} className={inputClass("gender")} style={{ fontFamily: "'Poppins', sans-serif" }}>
                       <option value="">-</option>
                       <option>Male</option>
@@ -300,7 +300,7 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Existing Patient?</label>
+                    <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Existing Patient?</label>
                     <select value={form.existingPatient} onChange={(e) => set("existingPatient", e.target.value)} className={inputClass("existingPatient")} style={{ fontFamily: "'Poppins', sans-serif" }}>
                       <option value="">-</option>
                       <option>Yes</option>
@@ -311,7 +311,7 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
 
                 {/* Reason */}
                 <div>
-                  <label className="text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Reason for Visit</label>
+                  <label className="text-xs font-semibold text-[#6b7280] mb-1.5 block" style={{ fontFamily: "'Poppins', sans-serif" }}>Reason for Visit</label>
                   <textarea rows={2} placeholder="Describe your symptoms or reason for visit..." value={form.reason} onChange={(e) => set("reason", e.target.value)}
                     className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#e62d26] resize-none"
                     style={{ fontFamily: "'Poppins', sans-serif" }} />
@@ -328,7 +328,7 @@ export default function AppointmentForm({ compact = false }: { compact?: boolean
 
                 {/* Summary */}
                 <div className="bg-[#fdecea] rounded-xl p-4 text-xs space-y-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                  <p className="text-[#e62d26] font-semibold uppercase tracking-wide mb-2">Appointment Summary</p>
+                  <p className="text-[#e62d26] font-semibold mb-2">Appointment Summary</p>
                   <p className="text-[#374151]"><span className="text-[#6b7280]">Doctor: </span>{form.doctor}</p>
                   <p className="text-[#374151]"><span className="text-[#6b7280]">Service: </span>{form.service}</p>
                   <p className="text-[#374151]"><span className="text-[#6b7280]">Date & Time: </span>{form.date} at {form.time}</p>

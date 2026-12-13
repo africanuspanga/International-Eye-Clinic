@@ -66,7 +66,7 @@ export default function HeroPosterCarousel({ slides }: { slides: HeroSlide[] }) 
               onClick={() => go(i)}
               aria-label={`Show poster ${i + 1} of ${slides.length}`}
               aria-current={i === index || undefined}
-              className={`h-2 rounded-full transition-all ${i === index ? "w-7 bg-[#e62d26]" : "w-2 bg-[#c0c7dc]"}`}
+              className={`h-2 rounded-full transition-colors ${i === index ? "w-7 bg-[#e62d26]" : "w-2 bg-[#c0c7dc]"}`}
             />
           ))}
         </div>

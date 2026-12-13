@@ -61,7 +61,7 @@ export default function Booking() {
           {/* Left info */}
           <div className="lg:pt-6">
             <div className="gold-line mb-4">
-              <span className="text-[#c49a3c] text-xs font-[family-name:var(--font-dm-sans)] font-semibold tracking-widest uppercase">
+              <span className="text-[#c49a3c] text-xs font-[family-name:var(--font-dm-sans)] font-semibold">
                 Book Appointment
               </span>
             </div>
@@ -84,7 +84,7 @@ export default function Booking() {
                   <a
                     key={c.label}
                     href={c.href}
-                    className="flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#c49a3c]/30 rounded-2xl p-5 transition-all duration-300 group"
+                    className="flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#c49a3c]/30 rounded-2xl p-5 transition-colors duration-300 group"
                   >
                     <div className="w-11 h-11 rounded-full bg-[#c49a3c]/10 border border-[#c49a3c]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#c49a3c]/20 transition-colors">
                       <Icon size={18} className="text-[#c49a3c]" />
@@ -100,7 +100,7 @@ export default function Booking() {
 
             {/* Working hours */}
             <div className="mt-8 bg-white/5 border border-white/10 rounded-2xl p-6">
-              <p className="text-[#c49a3c] text-xs font-[family-name:var(--font-dm-sans)] font-semibold tracking-widest uppercase mb-4">
+              <p className="text-[#c49a3c] text-xs font-[family-name:var(--font-dm-sans)] font-semibold mb-4">
                 Working Hours
               </p>
               {[
@@ -147,7 +147,7 @@ export default function Booking() {
                       <div className="flex flex-col items-center gap-1">
                         <button
                           onClick={() => step > s.n && setStep(s.n as Step)}
-                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold font-[family-name:var(--font-dm-sans)] transition-all duration-300 ${
+                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold font-[family-name:var(--font-dm-sans)] transition-colors duration-300 ${
                             step >= s.n
                               ? "bg-[#c49a3c] text-[#e62d26]"
                               : "bg-white/10 text-white/30"
@@ -155,12 +155,12 @@ export default function Booking() {
                         >
                           {step > s.n ? <CheckCircle2 size={14} /> : s.n}
                         </button>
-                        <span className={`text-[9px] tracking-wider uppercase font-[family-name:var(--font-dm-sans)] ${step >= s.n ? "text-[#c49a3c]" : "text-white/20"}`}>
+                        <span className={`text-[9px] font-[family-name:var(--font-dm-sans)] ${step >= s.n ? "text-[#c49a3c]" : "text-white/20"}`}>
                           {s.label}
                         </span>
                       </div>
                       {i < steps.length - 1 && (
-                        <div className={`flex-1 h-px mb-5 transition-all duration-500 ${step > s.n ? "bg-[#c49a3c]" : "bg-white/10"}`} />
+                        <div className={`flex-1 h-px mb-5 transition-colors duration-500 ${step > s.n ? "bg-[#c49a3c]" : "bg-white/10"}`} />
                       )}
                     </div>
                   ))}
@@ -175,7 +175,7 @@ export default function Booking() {
                       {doctors.map((d) => (
                         <label
                           key={d}
-                          className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-all duration-200 ${
+                          className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition-colors duration-200 ${
                             form.doctor === d
                               ? "border-[#c49a3c] bg-[#c49a3c]/10"
                               : "border-white/10 hover:border-white/20"
@@ -199,7 +199,7 @@ export default function Booking() {
                         type="button"
                         disabled={!form.doctor}
                         onClick={() => setStep(2)}
-                        className="w-full flex items-center justify-center gap-2 bg-[#c49a3c] disabled:opacity-30 text-[#e62d26] font-semibold font-[family-name:var(--font-dm-sans)] py-3.5 rounded-xl transition-all duration-300 hover:bg-[#deb96a]"
+                        className="w-full flex items-center justify-center gap-2 bg-[#c49a3c] disabled:opacity-30 text-[#e62d26] font-semibold font-[family-name:var(--font-dm-sans)] py-3.5 rounded-xl transition-colors duration-300 hover:bg-[#deb96a]"
                       >
                         Continue <ChevronRight size={16} />
                       </button>
@@ -243,7 +243,7 @@ export default function Booking() {
                         Pick a Date & Time
                       </p>
                       <div>
-                        <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] tracking-wide uppercase mb-2 block">Preferred Date</label>
+                        <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] mb-2 block">Preferred Date</label>
                         <input
                           type="date"
                           value={form.date}
@@ -253,14 +253,14 @@ export default function Booking() {
                         />
                       </div>
                       <div>
-                        <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] tracking-wide uppercase mb-2 block">Preferred Time</label>
+                        <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] mb-2 block">Preferred Time</label>
                         <div className="grid grid-cols-3 gap-2">
                           {["9:00 AM","10:00 AM","11:00 AM","2:00 PM","3:00 PM","4:00 PM"].map((t) => (
                             <button
                               key={t}
                               type="button"
                               onClick={() => update("time", t)}
-                              className={`py-2.5 rounded-lg text-xs font-[family-name:var(--font-dm-sans)] transition-all ${
+                              className={`py-2.5 rounded-lg text-xs font-[family-name:var(--font-dm-sans)] transition-colors ${
                                 form.time === t
                                   ? "bg-[#c49a3c] text-[#e62d26] font-semibold"
                                   : "bg-white/5 border border-white/10 text-white/60 hover:bg-white/10"
@@ -300,7 +300,7 @@ export default function Booking() {
                         const Icon = f.icon;
                         return (
                           <div key={f.key} className="relative">
-                            <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] tracking-wide uppercase mb-2 block">{f.label}</label>
+                            <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] mb-2 block">{f.label}</label>
                             <div className="relative">
                               <Icon size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#c49a3c]/60" />
                               <input
@@ -315,7 +315,7 @@ export default function Booking() {
                         );
                       })}
                       <div>
-                        <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] tracking-wide uppercase mb-2 block">Message (optional)</label>
+                        <label className="text-white/50 text-xs font-[family-name:var(--font-dm-sans)] mb-2 block">Message (optional)</label>
                         <textarea
                           rows={3}
                           placeholder="Describe your symptoms or concerns..."
@@ -327,7 +327,7 @@ export default function Booking() {
 
                       {/* Summary */}
                       <div className="bg-[#c49a3c]/5 border border-[#c49a3c]/20 rounded-xl p-4 text-sm font-[family-name:var(--font-dm-sans)]">
-                        <p className="text-[#c49a3c] font-semibold mb-2 text-xs tracking-widest uppercase">Appointment Summary</p>
+                        <p className="text-[#c49a3c] font-semibold mb-2 text-xs">Appointment Summary</p>
                         <p className="text-white/70"><span className="text-white/40">Doctor:</span> {form.doctor}</p>
                         <p className="text-white/70"><span className="text-white/40">Service:</span> {form.service}</p>
                         <p className="text-white/70"><span className="text-white/40">Date/Time:</span> {form.date} at {form.time}</p>

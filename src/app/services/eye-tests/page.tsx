@@ -54,9 +54,9 @@ export default function EyeTestsPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {tests.map((test) => (
-                <div key={test.name} className="bg-[#f8f9fc] rounded-2xl p-6 border border-gray-100 hover:border-[#e62d26]/20 hover:shadow-md transition-all">
-                  <div className="w-11 h-11 rounded-xl bg-[#fdecea] flex items-center justify-center text-[#e62d26] mb-4">
-                    <Microscope size={20} />
+                <div key={test.name} className="bg-[#f8f9fc] rounded-2xl p-6 border border-gray-100 hover:border-[#e62d26]/20 transition-colors">
+                  <div className="flex mb-4 flex-shrink-0 text-[#1a2a6c]/60">
+                    <Microscope size={20} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-bold text-[#111827] text-base mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     {test.name}

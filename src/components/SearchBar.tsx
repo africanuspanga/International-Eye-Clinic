@@ -41,7 +41,7 @@ export default function SearchBar() {
                 setOpen(true);
               }}
               onFocus={() => setOpen(true)}
-              className="w-full pl-12 pr-10 py-3.5 rounded-xl text-sm text-[#111827] placeholder:text-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#e62d26]/30 transition-all"
+              className="w-full pl-12 pr-10 py-3.5 rounded-xl text-sm text-[#111827] placeholder:text-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#e62d26]/30 transition-colors"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             />
             {query && (
@@ -73,8 +73,8 @@ export default function SearchBar() {
                         }}
                         className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#fdecea] transition-colors"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-[#fdecea] flex items-center justify-center flex-shrink-0">
-                          <Icon size={14} className="text-[#e62d26]" />
+                        <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                          <Icon size={14} strokeWidth={1.5} />
                         </div>
                         <span
                           className="text-sm text-[#374151] font-medium"

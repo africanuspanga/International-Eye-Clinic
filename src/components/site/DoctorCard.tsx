@@ -13,7 +13,7 @@ export default function DoctorCard({ doctor, showEducation = false }: { doctor: 
     <Link
       href={`/doctors/${doctor.slug}`}
       aria-label={`${doctor.name}, ${doctor.title}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm shadow-black/5 transition-all duration-300 hover:-translate-y-1 hover:border-[#e62d26]/20 hover:shadow-xl hover:shadow-black/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e62d26]"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm shadow-black/5 transition-colors duration-300 hover:border-[#e62d26]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e62d26]"
     >
       <div className="relative aspect-[4/3.6] overflow-hidden bg-[#f5f6fa]">
         {doctor.image && (
@@ -22,15 +22,15 @@ export default function DoctorCard({ doctor, showEducation = false }: { doctor: 
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
-            className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${doctor.imagePosition === "center" ? "object-center" : "object-top"}`}
+            className={`object-cover ${doctor.imagePosition === "center" ? "object-center" : "object-top"}`}
           />
         )}
         {doctor.experience && (
-          <div className="absolute right-4 top-4 rounded-xl bg-white/95 px-3 py-1.5 text-center shadow-sm backdrop-blur">
+          <div className="absolute right-4 top-4 rounded-lg bg-white px-3 py-1.5 text-center">
             <div className="text-base font-bold leading-none text-[#1a2a6c]" style={{ fontFamily: "'Merriweather', serif" }}>
               {doctor.experience}
             </div>
-            <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#6b7280]">Yrs exp</div>
+            <div className="mt-0.5 text-[9px] font-semibold text-[#6b7280]">Yrs exp</div>
           </div>
         )}
       </div>

@@ -59,8 +59,8 @@ export default function AppointmentPage() {
                   const Icon = c.icon;
                   return (
                     <div key={c.title} className="flex items-start gap-4 bg-white rounded-xl p-4 shadow-sm border border-gray-100">
-                      <div className="w-10 h-10 bg-[#e62d26] rounded-xl flex items-center justify-center flex-shrink-0">
-                        <Icon size={16} className="text-white" />
+                      <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                        <Icon size={16} strokeWidth={1.5} />
                       </div>
                       <div>
                         <p className="text-xs text-[#6b7280] mb-0.5" style={{ fontFamily: "'Poppins', sans-serif" }}>{c.title}</p>

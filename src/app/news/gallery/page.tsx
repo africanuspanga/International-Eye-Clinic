@@ -59,7 +59,7 @@ export default async function GalleryPage() {
               ].map((s) => (
                 <div key={s.label}>
                   <div className="text-2xl font-bold text-[#e62d26]" style={{ fontFamily: "'Merriweather', serif" }}>{s.value}</div>
-                  <div className="text-[#6b7280] text-xs uppercase tracking-widest mt-0.5" style={{ fontFamily: "'Poppins', sans-serif" }}>{s.label}</div>
+                  <div className="text-[#6b7280] text-xs mt-0.5" style={{ fontFamily: "'Poppins', sans-serif" }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -89,18 +89,18 @@ export default async function GalleryPage() {
             {/* Masonry-style grid */}
             <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
               {galleryImages.map((img, i) => (
-                <div key={i} className="group relative overflow-hidden rounded-2xl break-inside-avoid shadow-sm hover:shadow-xl hover:shadow-black/10 transition-all duration-300">
+                <div key={i} className="group relative overflow-hidden rounded-2xl break-inside-avoid shadow-sm transition-colors duration-300">
                   <div className="relative w-full" style={{ minHeight: i % 3 === 0 ? "260px" : i % 3 === 1 ? "200px" : "230px" }}>
                     <Image
                       src={img.src}
                       alt={img.alt}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                   </div>
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-[#e62d26]/0 group-hover:bg-[#e62d26]/50 transition-all duration-300" />
+                  <div className="absolute inset-0 bg-[#e62d26]/0 group-hover:bg-[#e62d26]/50 transition-colors duration-300" />
                   <div className="absolute bottom-0 left-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
                     <span
                       className="inline-block bg-[#1a2a6c] text-white text-xs font-semibold px-2.5 py-1 rounded-full mb-1"

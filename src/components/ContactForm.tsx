@@ -36,8 +36,8 @@ export default function ContactForm() {
       if (!res.ok) {
         throw new Error(data.error || "Failed to send message");
       }
-    } catch (err: any) {
-      setSendError(err.message || "Something went wrong. Please try again.");
+    } catch (err) {
+      setSendError((err instanceof Error && err.message) || "Something went wrong. Please try again.");
       setSending(false);
       return;
     }
@@ -57,11 +57,11 @@ export default function ContactForm() {
   if (submitted) {
     return (
       <div className="flex flex-col items-center text-center py-14">
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-5">
-          <CheckCircle2 size={32} className="text-green-600" />
+        <div className="flex mb-5 flex-shrink-0 text-[#1a2a6c]/60">
+          <CheckCircle2 size={24} strokeWidth={1.5} />
         </div>
         <h4 className="font-bold text-xl text-[#111827] mb-2" style={{ fontFamily: "'Merriweather', serif" }}>
-          Message Sent!
+          Message sent
         </h4>
         <p className="text-[#6b7280] text-sm leading-relaxed mb-2">
           Your message has been received. Our team will contact you shortly.
@@ -77,77 +77,77 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label className="block text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>First Name</label>
+          <label className="block text-xs font-semibold text-[#6b7280] mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>First Name</label>
           <input
             type="text"
             placeholder="First Name"
             required
             value={form.firstName}
             onChange={(e) => setField("firstName", e.target.value)}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] focus:border-transparent transition-all"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] focus:border-transparent transition-colors"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Last Name</label>
+          <label className="block text-xs font-semibold text-[#6b7280] mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Last Name</label>
           <input
             type="text"
             placeholder="Last Name"
             required
             value={form.lastName}
             onChange={(e) => setField("lastName", e.target.value)}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] focus:border-transparent transition-all"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] focus:border-transparent transition-colors"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           />
         </div>
       </div>
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label className="block text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Phone</label>
+          <label className="block text-xs font-semibold text-[#6b7280] mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Phone</label>
           <input
             type="tel"
             placeholder="+255 7XX XXX XXX"
             required
             value={form.phone}
             onChange={(e) => setField("phone", e.target.value)}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-all"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-colors"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Email</label>
+          <label className="block text-xs font-semibold text-[#6b7280] mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Email</label>
           <input
             type="email"
             placeholder="your@email.com"
             required
             value={form.email}
             onChange={(e) => setField("email", e.target.value)}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-all"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-colors"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           />
         </div>
       </div>
       <div>
-        <label className="block text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Subject</label>
+        <label className="block text-xs font-semibold text-[#6b7280] mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Subject</label>
         <input
           type="text"
           placeholder="How can we help?"
           required
           value={form.subject}
           onChange={(e) => setField("subject", e.target.value)}
-          className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-all"
+          className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-colors"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         />
       </div>
       <div>
-        <label className="block text-xs font-semibold text-[#6b7280] uppercase tracking-wide mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Message</label>
+        <label className="block text-xs font-semibold text-[#6b7280] mb-1.5" style={{ fontFamily: "'Poppins', sans-serif" }}>Message</label>
         <textarea
           rows={5}
           placeholder="Tell us more..."
           required
           value={form.message}
           onChange={(e) => setField("message", e.target.value)}
-          className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-all resize-none"
+          className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e62d26] transition-colors resize-none"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         />
       </div>

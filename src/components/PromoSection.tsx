@@ -49,7 +49,7 @@ export default function PromoSection() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="section-label mx-auto w-fit">Featured Programs</div>
+          <div className="section-label mx-auto w-fit">Featured programs</div>
           <h2
             className="text-4xl sm:text-5xl font-bold text-[#111827] leading-tight mb-3"
             style={{ fontFamily: "'Merriweather', serif" }}
@@ -69,7 +69,7 @@ export default function PromoSection() {
           {promos.map((promo) => (
             <div
               key={promo.title}
-              className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/10 hover:border-[#e62d26]/20 transition-all duration-300"
+              className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:border-[#e62d26]/20 transition-colors duration-300"
             >
               {/* Poster — shown whole, with no text laid over it */}
               <div className="relative aspect-[6/5] overflow-hidden bg-[#0f1a3d]">
@@ -77,14 +77,14 @@ export default function PromoSection() {
                   src={promo.image}
                   alt={promo.alt}
                   fill sizes="(max-width: 1024px) 100vw, 600px"
-                  className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                  className="object-contain"
                 />
               </div>
 
               {/* Content */}
               <div className="p-6 sm:p-8">
                 <span
-                  className="inline-block bg-[#fdecea] text-[#e62d26] text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+                  className="block text-[#e62d26] text-xs font-semibold"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
                   {promo.badge}

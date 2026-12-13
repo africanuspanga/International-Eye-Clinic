@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PatientTestimonial } from "@/lib/cms/content";
 
 
@@ -18,18 +18,18 @@ export default function Testimonials({ testimonials }: { testimonials: PatientTe
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="section-label" style={{ background: "rgba(255,255,255,0.12)", color: "white" }}>Testimonials</div>
+            <div className="section-label" style={{ color: "rgba(255,255,255,0.85)" }}>Testimonials</div>
             <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight mt-2" style={{ fontFamily: "'Merriweather', serif" }}>
               What Our Patients Say
             </h2>
           </div>
           <div className="flex gap-3">
             <button onClick={() => setCurrent((c) => Math.max(c - 1, 0))} disabled={current === 0}
-              className="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all disabled:opacity-30">
+              className="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-colors disabled:opacity-30">
               <ChevronLeft size={18} />
             </button>
             <button onClick={() => setCurrent((c) => Math.min(c + 1, max))} disabled={current >= max}
-              className="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all disabled:opacity-30">
+              className="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-colors disabled:opacity-30">
               <ChevronRight size={18} />
             </button>
           </div>
@@ -38,19 +38,16 @@ export default function Testimonials({ testimonials }: { testimonials: PatientTe
         {/* Cards */}
         <div className="grid md:grid-cols-3 gap-6">
           {slice.map((t, i) => (
-            <div key={i} className="relative bg-white rounded-2xl p-7 shadow-xl hover-lift">
-              {/* Quote */}
-              <Quote size={40} className="absolute top-5 right-6 text-[#e62d26]/8 fill-[#e62d26]/8" />
-
+            <div key={i} className="relative bg-white rounded-2xl p-7">
               {/* Stars */}
               <div className="flex gap-0.5 mb-4">
                 {[...Array(t.rating)].map((_, i) => (
-                  <Star key={i} size={14} className="text-amber-400 fill-amber-400" />
+                  <Star key={i} size={12} strokeWidth={0} className="fill-[#1a2a6c]" />
                 ))}
               </div>
 
               {/* Badge */}
-              <span className="inline-block bg-[#fdecea] text-[#e62d26] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
+              <span className="block text-[#e62d26] text-xs font-semibold mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
                 {t.procedure}
               </span>
 
@@ -84,7 +81,7 @@ export default function Testimonials({ testimonials }: { testimonials: PatientTe
         <div className="flex justify-center gap-2 mt-8">
           {Array.from({ length: max + 1 }).map((_, i) => (
             <button key={i} onClick={() => setCurrent(i)}
-              className={`h-1.5 rounded-full transition-all ${current === i ? "bg-white w-8" : "bg-white/30 w-1.5 hover:bg-white/50"}`} />
+              className={`h-1.5 rounded-full transition-colors ${current === i ? "bg-white w-8" : "bg-white/30 w-1.5 hover:bg-white/50"}`} />
           ))}
         </div>
       </div>

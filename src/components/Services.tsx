@@ -83,7 +83,7 @@ export default function Services() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="section-label mx-auto w-fit">Our Services</div>
+          <div className="section-label mx-auto w-fit">Our services</div>
           <h2 className="text-4xl sm:text-5xl font-bold text-[#111827] leading-tight mb-3" style={{ fontFamily: "'Merriweather', serif" }}>
             Comprehensive Eye Care
           </h2>
@@ -96,7 +96,7 @@ export default function Services() {
         <div className="flex flex-wrap justify-center gap-2 mb-10">
           {categories.map((cat) => (
             <button key={cat} onClick={() => setActive(cat)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all border ${
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-colors border ${
                 active === cat
                   ? "bg-[#e62d26] text-white border-[#e62d26]"
                   : "bg-white text-[#6b7280] border-gray-200 hover:border-[#e62d26] hover:text-[#e62d26]"
@@ -112,12 +112,12 @@ export default function Services() {
             const Icon = s.icon;
             return (
               <Link key={s.title} href={s.href}
-                className="group flex h-full flex-col bg-white rounded-2xl overflow-hidden shadow-sm shadow-black/5 hover:shadow-lg hover:shadow-black/10 border border-gray-100 hover:border-[#e62d26]/20 transition-all duration-300 hover:-translate-y-1">
+                className="group flex h-full flex-col bg-white rounded-2xl overflow-hidden shadow-sm shadow-black/5 border border-gray-100 hover:border-[#e62d26]/20 transition-colors duration-300">
                 {/* Image */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#f5f6fa]">
-                  <Image src={s.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 300px" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute bottom-3 left-3 w-9 h-9 bg-white rounded-xl shadow-sm flex items-center justify-center">
-                    <Icon size={16} className="text-[#e62d26]" aria-hidden="true" />
+                  <Image src={s.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 300px" className="object-cover" />
+                  <div className="flex flex-shrink-0 text-[#1a2a6c]/60">
+                    <Icon size={16} aria-hidden="true" strokeWidth={1.5} />
                   </div>
                 </div>
                 {/* Content */}
@@ -128,7 +128,7 @@ export default function Services() {
                   <p className="text-[#6b7280] text-[13px] leading-relaxed mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     {s.desc}
                   </p>
-                  <div className="mt-auto flex items-center gap-1 text-[#e62d26] text-xs font-semibold group-hover:gap-2 transition-all" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <div className="mt-auto flex items-center gap-1 text-[#e62d26] text-xs font-semibold group-hover:gap-2 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     Learn more <ArrowRight size={12} />
                   </div>
                 </div>

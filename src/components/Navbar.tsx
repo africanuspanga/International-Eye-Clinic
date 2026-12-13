@@ -247,7 +247,7 @@ export default function Navbar() {
             <div className="hidden xl:flex items-center gap-3">
               <Link
                 href="/appointment"
-                className="flex items-center gap-2 bg-[#1a2a6c] hover:bg-[#243688] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25"
+                className="flex items-center gap-2 bg-[#1a2a6c] hover:bg-[#243688] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200 hover:shadow-blue-500/25"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 <Calendar size={15} />
@@ -269,7 +269,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-40 xl:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-40 xl:hidden transition-colors duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

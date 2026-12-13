@@ -69,7 +69,7 @@ export default function CsrPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-14 items-start">
               <div>
-                <div className="section-label">Giving Back</div>
+                <div className="section-label">Giving back</div>
                 <h2
                   className="text-3xl sm:text-4xl font-bold text-[#111827] leading-tight mb-6"
                   style={{ fontFamily: "'Merriweather', serif" }}
@@ -128,7 +128,7 @@ export default function CsrPage() {
               </div>
 
               <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                   <Image
                     src="/images/eye examination 9.jpg"
                     alt="Community eye screening program"
@@ -136,7 +136,7 @@ export default function CsrPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-5 -right-5 bg-[#1a2a6c] text-white rounded-2xl p-5 shadow-xl">
+                <div className="absolute -bottom-5 -right-5 bg-[#1a2a6c] text-white rounded-2xl p-5">
                   <div
                     className="text-3xl font-bold"
                     style={{ fontFamily: "'Merriweather', serif" }}
@@ -144,7 +144,7 @@ export default function CsrPage() {
                     Free
                   </div>
                   <div
-                    className="text-xs text-white/80 uppercase tracking-widest mt-1"
+                    className="text-xs text-white/80 mt-1"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     Screenings for Schools
@@ -158,7 +158,7 @@ export default function CsrPage() {
         <section className="py-20 bg-[#f5f6fa]">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <div className="section-label mx-auto w-fit">Our Programs</div>
+              <div className="section-label mx-auto w-fit">Our programs</div>
               <h2
                 className="text-4xl font-bold text-[#111827] mt-2"
                 style={{ fontFamily: "'Merriweather', serif" }}
@@ -175,8 +175,8 @@ export default function CsrPage() {
                     key={i.title}
                     className="bg-white rounded-2xl p-6 text-center shadow-sm border border-gray-100 hover-lift"
                   >
-                    <div className="w-12 h-12 bg-[#fdecea] rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <Icon size={22} className="text-[#e62d26]" />
+                    <div className="flex justify-center mb-4 flex-shrink-0 text-[#1a2a6c]/60">
+                      <Icon size={22} strokeWidth={1.5} />
                     </div>
                     <h3
                       className="font-bold text-[#111827] mb-2 text-sm"
@@ -209,7 +209,7 @@ export default function CsrPage() {
               className="text-white/70 mb-7"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
-              Want to collaborate on a CSR initiative? Reach out and let's bring better vision to more communities together.
+              Want to collaborate on a CSR initiative? Reach out and let’s bring better vision to more communities together.
             </p>
             <Link
               href="/contact"

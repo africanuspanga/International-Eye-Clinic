@@ -87,23 +87,23 @@ export default async function Footer() {
             <div className="flex gap-2.5">
               {social.instagram && (
                 <a href={social.instagram} target="_blank" rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-all"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-colors"
                   title="@ieh_tz">
                   <InstagramIcon size={14} />
                 </a>
               )}
               {social.facebook && (
-                <a href={social.facebook} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-all" title="Facebook">
+                <a href={social.facebook} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-colors" title="Facebook">
                   <Camera size={14} />
                 </a>
               )}
               {social.x && (
-                <a href={social.x} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-all" title="X">
+                <a href={social.x} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-colors" title="X">
                   <XIcon size={14} />
                 </a>
               )}
               {social.youtube && (
-                <a href={social.youtube} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-all" title="YouTube">
+                <a href={social.youtube} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1a2a6c] flex items-center justify-center text-white/50 hover:text-white transition-colors" title="YouTube">
                   <PlayCircle size={14} />
                 </a>
               )}
@@ -117,7 +117,7 @@ export default async function Footer() {
               {quickLinks.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-white/80 hover:text-white text-sm transition-colors flex items-center gap-2 group font-bold" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                    <span className="w-0 h-px bg-[#1a2a6c] group-hover:w-3 transition-all" />
+                    <span className="w-0 h-px bg-[#1a2a6c] group-hover:w-3 transition-colors" />
                     {l.label}
                   </Link>
                 </li>
@@ -132,7 +132,7 @@ export default async function Footer() {
               {services.map((s) => (
                 <li key={s.label}>
                   <Link href={s.href} className="text-white/80 hover:text-white text-sm transition-colors flex items-center gap-2 group font-bold" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                    <span className="w-0 h-px bg-[#1a2a6c] group-hover:w-3 transition-all" />
+                    <span className="w-0 h-px bg-[#1a2a6c] group-hover:w-3 transition-colors" />
                     {s.label}
                   </Link>
                 </li>

@@ -105,7 +105,7 @@ export default function ChairmanPage() {
               </div>
 
               <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                   <Image
                     src="/images/staff 3.jpg"
                     alt="International Eye Hospital Chairman and medical team"
@@ -113,7 +113,7 @@ export default function ChairmanPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5 shadow-xl">
+                <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5">
                   <div
                     className="text-3xl font-bold"
                     style={{ fontFamily: "'Merriweather', serif" }}
@@ -121,7 +121,7 @@ export default function ChairmanPage() {
                     Since 2014
                   </div>
                   <div
-                    className="text-xs text-white/70 uppercase tracking-widest mt-1"
+                    className="text-xs text-white/70 mt-1"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     Serving Tanzania
