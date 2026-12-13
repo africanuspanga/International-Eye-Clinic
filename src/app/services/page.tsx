@@ -11,7 +11,7 @@ import { getServiceCards } from "@/lib/cms/content";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Our Services | International Eye Hospital",
+  title: "Our Services",
   description: "Comprehensive eye care services at International Eye Hospital — cataract surgery, retina care, glaucoma, cornea transplant, and advanced diagnostics.",
   alternates: {
     canonical: "https://www.internationaleyehospital.com/services",

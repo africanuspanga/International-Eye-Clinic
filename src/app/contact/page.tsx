@@ -8,7 +8,7 @@ import InstagramIcon from "@/components/InstagramIcon";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | International Eye Hospital",
+  title: "Contact Us",
   description: "Contact International Eye Hospital in Dar es Salaam. Call +255 725 829 595 or email info@eye.co.tz.",
   alternates: {
     canonical: "https://www.internationaleyehospital.com/contact",

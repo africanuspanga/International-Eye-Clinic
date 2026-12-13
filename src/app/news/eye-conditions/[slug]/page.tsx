@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!condition) {
     return {
-      title: "Condition Not Found | International Eye Hospital",
+      title: "Condition Not Found",
     };
   }
   return {
-    title: `${condition.name} | Eye Conditions | International Eye Hospital`,
+    title: `${condition.name} | Eye Conditions`,
     description: condition.shortDesc,
     alternates: {
       canonical: `https://www.internationaleyehospital.com/news/eye-conditions/${slug}`,

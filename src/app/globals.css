@@ -139,3 +139,21 @@ h4, h5, h6, button, a, label, input, select, textarea, p {
   50% { transform: translateY(-8px); }
 }
 .animate-float { animation: floatY 5s ease-in-out infinite; }
+
+/* Home hero: posters scrolling slowly upward (pauses on hover). */
+@keyframes hero-marquee-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.hero-marquee-y {
+  animation: hero-marquee-y var(--hero-duration, 40s) linear infinite;
+}
+.hero-marquee-y:hover {
+  animation-play-state: paused;
+}
+.hero-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-y { animation: none; }
+}

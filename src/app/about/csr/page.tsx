@@ -8,7 +8,7 @@ import { ArrowRight, School, HeartHandshake, Eye, Globe } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Corporate Social Responsibility | International Eye Hospital",
+  title: "Corporate Social Responsibility",
   description: "International Eye Hospital's CSR initiatives — eye screenings, community outreach, and free medical assistance across Tanzania.",
   openGraph: {
     images: [
@@ -132,7 +132,7 @@ export default function CsrPage() {
                   <Image
                     src="/images/eye examination 9.jpg"
                     alt="Community eye screening program"
-                    fill
+                    fill sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>

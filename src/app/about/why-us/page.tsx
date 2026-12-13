@@ -133,7 +133,7 @@ export default function WhyUsPage() {
                   <Image
                     src="/images/eye examination 8.jpg"
                     alt="Advanced eye treatment at International Eye Hospital"
-                    fill
+                    fill sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>

@@ -11,7 +11,7 @@ export const revalidate = 3600;
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "News & Resources | International Eye Hospital",
+  title: "News & Resources",
   description: "Eye health news, publications, gallery, videos, testimonials, and patient brochures from International Eye Hospital.",
   alternates: {
     canonical: "https://www.internationaleyehospital.com/news",

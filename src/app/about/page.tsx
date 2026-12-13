@@ -9,7 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/StructuredData";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | International Eye Hospital",
+  title: "About Us",
   description: "Learn about International Eye Hospital — our mission, values, quality policy, and commitment to world-class eye care in Tanzania since 2014.",
   openGraph: {
     title: "About Us | International Eye Hospital",
@@ -108,7 +108,7 @@ export default function AboutPage() {
 
               <div className="relative">
                 <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/5]">
-                  <Image src="/images/eye examination 1.jpg" alt="International Eye Hospital" fill className="object-cover" />
+                  <Image src="/images/eye examination 1.jpg" alt="International Eye Hospital" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                 </div>
                 <div className="absolute -bottom-5 -left-5 bg-[#e62d26] text-white rounded-2xl p-5 shadow-xl">
                   <div className="text-3xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>12+</div>

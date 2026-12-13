@@ -8,7 +8,7 @@ import { getConditions } from "@/lib/cms/content";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Eye Conditions | International Eye Hospital",
+  title: "Eye Conditions",
   description:
     "Learn about common eye conditions including cataract, glaucoma, diabetic retinopathy, strabismus, dry eye, uveitis, and more. Expert care at International Eye Hospital.",
   alternates: {

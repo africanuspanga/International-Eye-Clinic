@@ -10,7 +10,7 @@ import { getGallery } from "@/lib/cms/content";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Gallery | International Eye Hospital",
+  title: "Gallery",
   description:
     "Photos from International Eye Hospital — our facilities, equipment, medical staff, and community outreach in Dar es Salaam, Tanzania.",
   openGraph: {

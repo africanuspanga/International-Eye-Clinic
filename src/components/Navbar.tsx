@@ -194,7 +194,7 @@ export default function Navbar() {
                 <Image
                   src="/International eye clinic logo.png"
                   alt="International Eye Hospital"
-                  fill
+                  fill sizes="240px"
                   className="object-contain object-left"
                   priority
                 />
@@ -282,7 +282,7 @@ export default function Navbar() {
           {/* Mobile header */}
           <div className="flex items-center justify-between p-5 border-b border-gray-100">
             <div className="relative h-12 w-36">
-              <Image src="/International eye clinic logo.png" alt="International Eye Hospital" fill className="object-contain object-left" />
+              <Image src="/International eye clinic logo.png" alt="International Eye Hospital" fill sizes="240px" className="object-contain object-left" />
             </div>
             <button onClick={() => setMobileOpen(false)} className="p-1.5 text-gray-500">
               <X size={22} />

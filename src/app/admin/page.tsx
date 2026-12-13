@@ -20,7 +20,7 @@ export default async function AdminDashboard() {
     getGoogleTagIds(),
   ]);
 
-  const activeTags = [tagIds.gtm, tagIds.ga4, tagIds.ads].filter(Boolean);
+  const activeTags = [...tagIds.gtm, tagIds.ga4, tagIds.ads].filter(Boolean);
   const tagsOn = activeTags.length > 0;
   const newCount = (recent.data ?? []).filter((s) => s.status === "new").length;
 

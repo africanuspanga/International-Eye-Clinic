@@ -21,24 +21,30 @@ export async function getGoogleTagIds() {
     const v = (raw ?? "").trim().toUpperCase();
     return re.test(v) ? v : "";
   };
+  // Two Tag Manager containers: the global team's and the local team's.
+  const gtm = [
+    pick("gtm_container_id", process.env.NEXT_PUBLIC_GTM_ID, VALID.gtm),
+    pick("gtm_container_id_2", process.env.NEXT_PUBLIC_GTM_ID_2, VALID.gtm),
+  ].filter((id, i, all) => id && all.indexOf(id) === i);
   return {
-    gtm: pick("gtm_container_id", process.env.NEXT_PUBLIC_GTM_ID, VALID.gtm),
+    gtm,
     ga4: pick("ga4_measurement_id", process.env.NEXT_PUBLIC_GA_ID, VALID.ga4),
     ads: pick("google_ads_id", process.env.NEXT_PUBLIC_GOOGLE_ADS_ID, VALID.ads),
   };
 }
 
-/** Google Tag Manager container + optional GA4 / Google Ads (gtag.js). */
+/** Google Tag Manager containers + optional GA4 / Google Ads (gtag.js). */
 export async function GoogleTags() {
   const { gtm, ga4, ads } = await getGoogleTagIds();
   const gtagIds = [ga4, ads].filter(Boolean);
-  if (!gtm && gtagIds.length === 0) return null;
+  if (gtm.length === 0 && gtagIds.length === 0) return null;
 
-  // Same setup as Google's container snippet: dataLayer + gtag('js'), then the
-  // GTM loader (with the standard gtm.start event) and any gtag configs.
+  // Same setup as Google's container snippet: one shared dataLayer +
+  // gtag('js'), the standard gtm.start event, then every GTM loader. Several
+  // containers on one page share the dataLayer — Google supports this.
   const init = [
     "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());",
-    gtm ? "dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});" : "",
+    gtm.length ? "dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});" : "",
     ...gtagIds.map((id) => `gtag('config','${id}');`),
   ].join("");
 
@@ -47,7 +53,9 @@ export async function GoogleTags() {
       <Script id="google-tags-init" strategy="afterInteractive">
         {init}
       </Script>
-      {gtm && <Script id="gtm-loader" src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`} strategy="afterInteractive" />}
+      {gtm.map((id) => (
+        <Script key={id} id={`gtm-loader-${id}`} src={`https://www.googletagmanager.com/gtm.js?id=${id}`} strategy="afterInteractive" />
+      ))}
       {gtagIds.length > 0 && (
         <Script id="gtag-loader" src={`https://www.googletagmanager.com/gtag/js?id=${gtagIds[0]}`} strategy="afterInteractive" />
       )}
@@ -58,16 +66,19 @@ export async function GoogleTags() {
 /** Tag Manager <noscript> fallback — render as the first child of <body>. */
 export async function GoogleTagManagerNoScript() {
   const { gtm } = await getGoogleTagIds();
-  if (!gtm) return null;
+  if (gtm.length === 0) return null;
   return (
     <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${gtm}`}
-        height="0"
-        width="0"
-        style={{ display: "none", visibility: "hidden" }}
-        title="Google Tag Manager"
-      />
+      {gtm.map((id) => (
+        <iframe
+          key={id}
+          src={`https://www.googletagmanager.com/ns.html?id=${id}`}
+          height="0"
+          width="0"
+          style={{ display: "none", visibility: "hidden" }}
+          title={`Google Tag Manager ${id}`}
+        />
+      ))}
     </noscript>
   );
 }

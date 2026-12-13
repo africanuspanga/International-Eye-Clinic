@@ -8,7 +8,7 @@ import { ArrowRight, Eye, Heart, Globe, Target } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mission, Vision & Values | International Eye Hospital",
+  title: "Mission, Vision & Values",
   description: "Discover what drives International Eye Hospital — our mission to deliver exceptional eye care and our vision for Tanzania as a center of health tourism.",
   openGraph: {
     images: [
@@ -131,7 +131,7 @@ export default function MissionPage() {
                   <Image
                     src="/images/eye examination 1.jpg"
                     alt="Eye examination at International Eye Hospital"
-                    fill
+                    fill sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>

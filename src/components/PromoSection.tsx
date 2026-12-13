@@ -71,39 +71,33 @@ export default function PromoSection() {
               key={promo.title}
               className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/10 hover:border-[#e62d26]/20 transition-all duration-300"
             >
-              {/* Image */}
-              <div className="relative h-64 sm:h-72 overflow-hidden">
+              {/* Poster — shown whole, with no text laid over it */}
+              <div className="relative aspect-[6/5] overflow-hidden bg-[#0f1a3d]">
                 <Image
                   src={promo.image}
                   alt={promo.alt}
-                  fill
-                  className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  fill sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                <span
-                  className="absolute top-4 left-4 bg-[#e62d26] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                  style={{ fontFamily: "'Poppins', sans-serif" }}
-                >
-                  {promo.badge}
-                </span>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3
-                    className="text-2xl font-bold text-white leading-tight mb-1"
-                    style={{ fontFamily: "'Merriweather', serif" }}
-                  >
-                    {promo.title}
-                  </h3>
-                  <p
-                    className="text-white/80 text-sm"
-                    style={{ fontFamily: "'Poppins', sans-serif" }}
-                  >
-                    {promo.subtitle}
-                  </p>
-                </div>
               </div>
 
               {/* Content */}
               <div className="p-6 sm:p-8">
+                <span
+                  className="inline-block bg-[#fdecea] text-[#e62d26] text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  {promo.badge}
+                </span>
+                <h3
+                  className="mt-4 text-2xl font-bold text-[#111827] leading-tight"
+                  style={{ fontFamily: "'Merriweather', serif" }}
+                >
+                  {promo.title}
+                </h3>
+                <p className="mt-1 mb-4 text-sm font-semibold text-[#e62d26]" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  {promo.subtitle}
+                </p>
                 <p
                   className="text-[#6b7280] text-sm leading-relaxed mb-5"
                   style={{ fontFamily: "'Poppins', sans-serif" }}

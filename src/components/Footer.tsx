@@ -54,7 +54,7 @@ export default async function Footer() {
           <div className="lg:col-span-2">
             <div className="mb-6">
               <div className="relative h-16 w-44 mb-1">
-                <Image src="/International eye clinic logo.png" alt="International Eye Hospital" fill
+                <Image src="/International eye clinic logo.png" alt="International Eye Hospital" fill sizes="240px"
                   className="object-contain object-left brightness-0 invert" />
               </div>
               <p className="text-white/60 text-xs font-bold" style={{ fontFamily: "'Poppins', sans-serif" }}>AN AMERICAN HEALTHCARE INSTITUTE</p>

@@ -4,7 +4,7 @@ import { Home, Phone } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | International Eye Hospital",
+  title: "Page Not Found",
   robots: {
     index: false,
     follow: true,
@@ -25,7 +25,7 @@ export default function NotFound() {
         <Image
           src="/International eye clinic logo.png"
           alt="International Eye Hospital"
-          fill
+          fill sizes="240px"
           className="object-contain brightness-0 invert"
         />
       </Link>
@@ -40,7 +40,7 @@ export default function NotFound() {
             <Image
               src="/Eye Favicon.png"
               alt="Eye icon"
-              fill
+              fill sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-contain drop-shadow-[0_0_20px_rgba(230,45,38,0.6)]"
             />
           </div>

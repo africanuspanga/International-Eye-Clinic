@@ -25,7 +25,7 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) return {};
   return {
-    title: `${post.title} | International Eye Hospital`,
+    title: post.title,
     description: post.excerpt,
     alternates: {
       canonical: `https://www.internationaleyehospital.com/news/blog/${slug}`,
@@ -134,7 +134,7 @@ export default async function BlogPostPage({
               <Image
                 src={post.image}
                 alt={post.title}
-                fill
+                fill sizes="(max-width: 1024px) 100vw, 900px"
                 className="object-cover"
                 priority
               />
@@ -208,7 +208,7 @@ export default async function BlogPostPage({
                       <Image
                         src={p.image}
                         alt={p.title}
-                        fill
+                        fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>

@@ -7,7 +7,7 @@ import { ArrowRight, Microscope } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Eye Tests & Diagnostics | International Eye Hospital",
+  title: "Eye Tests & Diagnostics",
   description: "Comprehensive eye diagnostics including OCT, FFA, Corneal Topography, Tonometry, Visual Field, A-Scan and more.",
   openGraph: {
     images: [

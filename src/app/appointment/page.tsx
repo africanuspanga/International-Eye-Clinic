@@ -7,7 +7,7 @@ import { Phone, Mail, MapPin, AlertCircle } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Book Appointment | International Eye Hospital",
+  title: "Book Appointment",
   description: "Book an appointment online with our specialist ophthalmologists at International Eye Hospital, Dar es Salaam. Call +255 725 829 595.",
   alternates: {
     canonical: "https://www.internationaleyehospital.com/appointment",

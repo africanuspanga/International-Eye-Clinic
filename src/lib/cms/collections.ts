@@ -41,10 +41,10 @@ export const COLLECTIONS: Collection[] = [
   {
     key: "hero-slides",
     table: "hero_slides",
-    label: "Hero Slider",
-    singular: "Slide",
+    label: "Hero Posters",
+    singular: "Poster",
     icon: "Clapperboard",
-    description: "Posters and adverts in the large slider at the top of the home page.",
+    description: "Posters and adverts that scroll beside the headline at the top of the home page.",
     titleField: "alt",
     imageField: "image_url",
     columns: [
@@ -54,7 +54,7 @@ export const COLLECTIONS: Collection[] = [
     orderBy: [{ column: "sort_order", ascending: true }],
     searchFields: ["alt", "link_url"],
     fields: [
-      { name: "image_url", label: "Slide image", type: "image", required: true, help: "Wide landscape poster (about 1920 × 1080). The whole image is shown full-width." },
+      { name: "image_url", label: "Slide image", type: "image", required: true, help: "Landscape poster, ideally 16:9 (about 1920 × 1080). The whole poster is always shown — nothing is cropped." },
       { name: "alt", label: "Description", type: "text", required: true, help: "Describe the poster’s text for Google and screen readers, e.g. “Glaucoma awareness — call 0784 104 300”." },
       { name: "link_url", label: "Link (optional)", type: "url", help: "Where a click on the slide goes, e.g. /services/glaucoma or https://…" },
       order,
@@ -258,13 +258,30 @@ export function getCollection(key: string): Collection | undefined {
  * Built-in Google tag IDs (from the clinic's "IEH- Google Tag" document).
  * A value saved in Admin → Settings wins — saving it empty switches the tag off.
  */
-export const GOOGLE_TAG_DEFAULTS = { gtm_container_id: "GTM-WM5XXLLL", ga4_measurement_id: "", google_ads_id: "" };
+export const HERO_DEFAULTS = {
+  badge: "Specialized eye hospital since 2014",
+  title: "World-class eye care in Dar es Salaam",
+  highlight: "eye care",
+  text: "Internationally trained ophthalmologists, advanced diagnostics and modern eye surgery — cataract, retina, glaucoma, cornea and more, all under one roof.",
+};
+
+export const GOOGLE_TAG_DEFAULTS = { gtm_container_id: "GTM-WM5XXLLL", gtm_container_id_2: "GTM-TPR47WSC", ga4_measurement_id: "", google_ads_id: "" };
 
 // ---------------------------------------------------------------
 // Site settings (key/value). Google tag IDs are validated so nothing
 // but a real ID can ever be injected into the page <head>.
 // ---------------------------------------------------------------
 export const SETTING_GROUPS: SettingGroup[] = [
+  {
+    title: "Home page hero",
+    description: "The headline beside the scrolling posters at the top of the home page. Leave a field empty to use the default text.",
+    fields: [
+      { key: "hero_badge", label: "Small badge above the headline", placeholder: HERO_DEFAULTS.badge },
+      { key: "hero_title", label: "Headline", placeholder: HERO_DEFAULTS.title },
+      { key: "hero_highlight", label: "Highlighted words (must appear in the headline)", placeholder: HERO_DEFAULTS.highlight },
+      { key: "hero_text", label: "Text under the headline", type: "textarea", placeholder: HERO_DEFAULTS.text },
+    ],
+  },
   {
     title: "Contact details",
     description: "Shown in the website footer.",
@@ -292,10 +309,17 @@ export const SETTING_GROUPS: SettingGroup[] = [
       },
       {
         key: "gtm_container_id",
-        label: "Google Tag Manager — Container ID",
+        label: "Google Tag Manager — Container ID (global team)",
         placeholder: "GTM-XXXXXXX",
         pattern: "^GTM-[A-Z0-9]{4,12}$",
         patternHint: "Starts with GTM- (shown at the top of Tag Manager).",
+      },
+      {
+        key: "gtm_container_id_2",
+        label: "Google Tag Manager — Second container ID (local team)",
+        placeholder: "GTM-XXXXXXX",
+        pattern: "^GTM-[A-Z0-9]{4,12}$",
+        patternHint: "Starts with GTM-. Loads alongside the first container; leave empty to switch it off.",
       },
       {
         key: "google_ads_id",

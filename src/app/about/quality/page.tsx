@@ -8,7 +8,7 @@ import { ArrowRight, ShieldCheck, Lock, MessageCircle, Award, Users } from "luci
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Quality Policy | International Eye Hospital",
+  title: "Quality Policy",
   description: "Our commitment to continuous improvement, patient safety, confidentiality, and international standards of eye care in Tanzania.",
   openGraph: {
     images: [
@@ -138,7 +138,7 @@ export default function QualityPage() {
                   <Image
                     src="/images/eye examination 6.jpg"
                     alt="Quality eye examination at International Eye Hospital"
-                    fill
+                    fill sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>

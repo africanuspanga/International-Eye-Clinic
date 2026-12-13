@@ -11,7 +11,7 @@ import { Clock, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Eye Health Blog | International Eye Hospital",
+  title: "Eye Health Blog",
   description:
     "Expert eye health articles, tips, and insights from the specialists at International Eye Hospital in Dar es Salaam.",
   alternates: {
@@ -62,7 +62,7 @@ export default async function BlogListPage() {
                     <Image
                       src={post.image}
                       alt={post.title}
-                      fill
+                      fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 left-3">

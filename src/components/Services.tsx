@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, Zap, Activity, FlaskConical, Microscope, ScanEye, HeartPulse, Stethoscope, ArrowRight } from "lucide-react";
+import { Eye, Activity, FlaskConical, Microscope, ScanEye, HeartPulse, Stethoscope, ArrowRight } from "lucide-react";
 
 const services = [
   {
@@ -12,7 +12,7 @@ const services = [
     category: "Surgery",
     href: "/services/cataract",
     desc: "Advanced surgical procedures to restore clear vision using modern intraocular lens technology, performed by internationally trained surgeons.",
-    image: "/images/new images/gallery-phaco-machine.jpg",
+    image: "/images/new images/gallery-surgery-equipment.jpg",
   },
   {
     icon: Microscope,
@@ -28,7 +28,7 @@ const services = [
     category: "Medical",
     href: "/services/glaucoma",
     desc: "Early diagnosis and comprehensive treatment to protect your optic nerve and preserve your long-term vision.",
-    image: "/images/new images/gallery-diagnostic-equipment.jpg",
+    image: "/images/eye examination 9.jpg",
   },
   {
     icon: ScanEye,
@@ -36,7 +36,7 @@ const services = [
     category: "Specialist",
     href: "/services/retina",
     desc: "Full-time retina subspecialists offering diagnosis and treatment for diabetic retinopathy, macular degeneration and more.",
-    image: "/images/new images/IMG_0336.JPG.jpeg",
+    image: "/images/new images/gallery-diagnostic-equipment.jpg",
   },
   {
     icon: Eye,
@@ -44,7 +44,7 @@ const services = [
     category: "Surgery",
     href: "/services/cornea",
     desc: "Surgical replacement and treatment of damaged corneal tissue using the latest techniques for optimal visual outcomes.",
-    image: "/images/new images/gallery-surgery-equipment.jpg",
+    image: "/images/lasik 1.jpg",
   },
   {
     icon: FlaskConical,
@@ -52,7 +52,7 @@ const services = [
     category: "Diagnostics",
     href: "/services/eye-tests",
     desc: "Full diagnostic testing suite including OCT, FFA, Corneal Topography, Tonometry, Visual Field and more.",
-    image: "/images/new images/gallery-lensmeter.jpg",
+    image: "/images/eye test 2.jpg",
   },
   {
     icon: HeartPulse,
@@ -68,7 +68,7 @@ const services = [
     category: "General",
     href: "/services/general-exam",
     desc: "Comprehensive eye health assessments with automated refraction, tonometry, visual field testing and more.",
-    image: "/images/new images/gallery-patient-glasses.jpg",
+    image: "/images/eye examination 8.jpg",
   },
 ];
 
@@ -112,24 +112,23 @@ export default function Services() {
             const Icon = s.icon;
             return (
               <Link key={s.title} href={s.href}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm shadow-black/5 hover:shadow-lg hover:shadow-black/10 border border-gray-100 hover:border-[#e62d26]/20 transition-all duration-300 hover-lift">
+                className="group flex h-full flex-col bg-white rounded-2xl overflow-hidden shadow-sm shadow-black/5 hover:shadow-lg hover:shadow-black/10 border border-gray-100 hover:border-[#e62d26]/20 transition-all duration-300 hover:-translate-y-1">
                 {/* Image */}
-                <div className="relative h-40 overflow-hidden">
-                  <Image src={s.image} alt={s.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#e62d26]/70 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 w-8 h-8 bg-white/90 rounded-lg flex items-center justify-center">
-                    <Icon size={15} className="text-[#e62d26]" />
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#f5f6fa]">
+                  <Image src={s.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 300px" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="absolute bottom-3 left-3 w-9 h-9 bg-white rounded-xl shadow-sm flex items-center justify-center">
+                    <Icon size={16} className="text-[#e62d26]" aria-hidden="true" />
                   </div>
                 </div>
                 {/* Content */}
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-semibold text-[#111827] text-base mb-1.5 group-hover:text-[#e62d26] transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     {s.title}
                   </h3>
-                  <p className="text-[#6b7280] text-xs leading-relaxed mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <p className="text-[#6b7280] text-[13px] leading-relaxed mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     {s.desc}
                   </p>
-                  <div className="flex items-center gap-1 text-[#e62d26] text-xs font-semibold group-hover:gap-2 transition-all" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                  <div className="mt-auto flex items-center gap-1 text-[#e62d26] text-xs font-semibold group-hover:gap-2 transition-all" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     Learn more <ArrowRight size={12} />
                   </div>
                 </div>

@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { HERO_DEFAULTS } from "@/lib/cms/collections";
 import { createPublicClient } from "@/lib/supabase/public";
 import { blogPosts as STATIC_POSTS } from "@/lib/blog-data";
 import { doctors as STATIC_DOCTORS, type Doctor } from "@/lib/doctors-data";
@@ -375,6 +376,17 @@ export const getSettings = cache(async (): Promise<Record<string, string>> => {
     console.error("[cms] could not load settings:", (error as Error).message);
     return {};
   }
+});
+
+export const getHeroCopy = cache(async () => {
+  const settings = await getSettings();
+  const pick = (key: string, fallback: string) => settings[key]?.trim() || fallback;
+  return {
+    badge: pick("hero_badge", HERO_DEFAULTS.badge),
+    title: pick("hero_title", HERO_DEFAULTS.title),
+    highlight: pick("hero_highlight", HERO_DEFAULTS.highlight),
+    text: pick("hero_text", HERO_DEFAULTS.text),
+  };
 });
 
 export const getContact = cache(async () => {

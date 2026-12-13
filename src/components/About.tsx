@@ -19,19 +19,18 @@ export default function About() {
           {/* Left: Images */}
           <div className="relative">
             <div className="relative rounded-2xl overflow-hidden shadow-xl shadow-black/10 aspect-[4/5]">
-              <Image src="/images/about-homepage.jpeg" alt="International Eye Hospital facility" fill className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#e62d26]/30 to-transparent" />
+              <Image src="/images/about-homepage.jpeg" alt="The International Eye Hospital building at Tropical Center, Dar es Salaam" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
             </div>
 
             {/* Stat badge */}
-            <div className="absolute -bottom-5 -right-5 lg:-right-8 bg-[#e62d26] text-white rounded-2xl p-5 shadow-xl">
+            <div className="absolute -bottom-5 right-4 lg:-right-8 bg-[#e62d26] text-white rounded-2xl p-5 shadow-xl">
               <div className="text-3xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>12+</div>
               <div className="text-xs text-white/70 tracking-widest uppercase mt-1" style={{ fontFamily: "'Poppins', sans-serif" }}>Years of Excellence</div>
             </div>
 
             {/* Inset image */}
             <div className="absolute top-6 -right-5 lg:-right-8 w-32 h-40 rounded-xl overflow-hidden shadow-lg border-4 border-white hidden lg:block">
-              <Image src="/images/eye examination 6.jpg" alt="Eye care" fill className="object-cover" />
+              <Image src="/images/eye examination 6.jpg" alt="A specialist examining a patient's eyes" fill sizes="128px" className="object-cover" />
             </div>
 
             {/* Red accent */}

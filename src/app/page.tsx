@@ -16,12 +16,12 @@ import WhatsApp from "@/components/WhatsApp";
 import AppointmentSection from "@/components/AppointmentSection";
 import { BreadcrumbJsonLd } from "@/components/StructuredData";
 import type { Metadata } from "next";
-import { getHeroSlides, getTestimonials } from "@/lib/cms/content";
+import { getContact, getHeroCopy, getHeroSlides, getTestimonials } from "@/lib/cms/content";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "International Eye Hospital | World-Class Eye Care in Tanzania",
+  title: { absolute: "International Eye Hospital | World-Class Eye Care in Tanzania" },
   description:
     "International Eye Hospital in Dar es Salaam offers advanced eye care — cataract surgery, retina treatment, glaucoma, and more. Internationally trained ophthalmologists since 2014.",
   alternates: {
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [slides, testimonials] = await Promise.all([getHeroSlides(), getTestimonials()]);
+  const [slides, testimonials, heroCopy, contact] = await Promise.all([getHeroSlides(), getTestimonials(), getHeroCopy(), getContact()]);
   return (
     <>
       <BreadcrumbJsonLd
@@ -52,7 +52,7 @@ export default async function Home() {
       />
       <Navbar />
       <main>
-        <Hero slides={slides} />
+        <Hero slides={slides} copy={heroCopy} phone={contact.phone} />
         <SearchBar />
         <QuickBook />
         <AppointmentSection />

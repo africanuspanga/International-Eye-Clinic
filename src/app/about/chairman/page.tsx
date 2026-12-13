@@ -8,7 +8,7 @@ import { ArrowRight, Quote } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Chairman of Board of Directors | International Eye Hospital",
+  title: "Chairman of Board of Directors",
   description: "A message from the Chairman of International Eye Hospital on our vision for world-class eye care in Tanzania since 2014.",
   openGraph: {
     images: [
@@ -109,7 +109,7 @@ export default function ChairmanPage() {
                   <Image
                     src="/images/staff 3.jpg"
                     alt="International Eye Hospital Chairman and medical team"
-                    fill
+                    fill sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
                 </div>
